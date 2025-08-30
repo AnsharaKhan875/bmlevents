@@ -10,7 +10,7 @@ import {
   QueryConstraint,
 } from 'firebase/firestore';
 import { db } from './firebase';
-import type { Venue, Service, Booking } from './types';
+import type { Venue, Service, Booking, VenueType } from './types';
 import {
   Paintbrush,
   Utensils,
@@ -67,11 +67,8 @@ function useCollection<T>(collectionName: string, constraints: QueryConstraint[]
   return [data, loading];
 }
 
-export function useVenues(type?: 'banquet' | 'marquee' | 'lawn'): [Venue[], boolean] {
-  const constraints: QueryConstraint[] = [];
-  if (type) {
-    constraints.push(where('type', '==', type));
-  }
+export function useVenues(type: VenueType): [Venue[], boolean] {
+  const constraints: QueryConstraint[] = [where('type', '==', type)];
   return useCollection<Venue>('venues', constraints);
 }
 

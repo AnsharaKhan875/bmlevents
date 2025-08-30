@@ -75,7 +75,7 @@ export default function AdminDashboard() {
                         {booking.venueType}
                       </TableCell>
                       <TableCell>
-                        {format(booking.bookingDate, 'PPP')}
+                        {format(booking.bookingDate as Date, 'PPP')}
                       </TableCell>
                       <TableCell>
                         <Badge

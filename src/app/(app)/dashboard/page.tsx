@@ -40,7 +40,6 @@ export default function DashboardPage() {
         venues.sort((a, b) => a.price - b.price);
         break;
       case 'oldest':
-        // Dates are already converted in the hook
         venues.sort((a, b) => (a.dateAdded as Date).getTime() - (b.dateAdded as Date).getTime());
         break;
     }
