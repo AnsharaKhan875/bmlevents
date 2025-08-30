@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect } from 'react';
 import {
   collection,
   onSnapshot,
@@ -9,9 +9,10 @@ import {
   orderBy,
   Query,
   DocumentData,
+  QueryConstraint,
 } from 'firebase/firestore';
 import { db } from './firebase';
-import { Venue, Service, Booking } from './types';
+import type { Venue, Service, Booking } from './types';
 import {
   Paintbrush,
   Utensils,
@@ -29,19 +30,13 @@ const iconMap: { [key: string]: React.ElementType } = {
   Headset,
 };
 
-function useCollection<T>(
-  collectionName: string,
-  queryConstraints: any[] = []
-): [T[], boolean] {
+function useCollection<T>(collectionName: string, ...queryConstraints: QueryConstraint[]): [T[], boolean] {
   const [data, setData] = useState<T[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const memoizedQueryConstraints = useMemo(() => queryConstraints, [JSON.stringify(queryConstraints)]);
-
-
   useEffect(() => {
     const collRef = collection(db, collectionName);
-    const q = query(collRef, ...memoizedQueryConstraints);
+    const q = query(collRef, ...queryConstraints);
 
     const unsubscribe = onSnapshot(
       q,
@@ -68,21 +63,22 @@ function useCollection<T>(
     );
 
     return () => unsubscribe();
-  }, [collectionName, memoizedQueryConstraints]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [collectionName, JSON.stringify(queryConstraints)]);
 
   return [data, loading];
 }
 
-export function useVenues(
-  type?: 'banquet' | 'marquee' | 'lawn'
-): [Venue[], boolean] {
-  const queryConstraints = type ? [where('type', '==', type)] : [];
-  return useCollection<Venue>('venues', queryConstraints);
+export function useVenues(type?: 'banquet' | 'marquee' | 'lawn'): [Venue[], boolean] {
+  const constraints: QueryConstraint[] = [];
+  if (type) {
+    constraints.push(where('type', '==', type));
+  }
+  return useCollection<Venue>('venues', ...constraints);
 }
 
 export function useAllVenues(): [Venue[], boolean] {
-  const queryConstraints = [orderBy('dateAdded', 'desc')];
-  return useCollection<Venue>('venues', queryConstraints);
+  return useCollection<Venue>('venues', orderBy('dateAdded', 'desc'));
 }
 
 export function useServices(): [Service[], boolean] {
@@ -100,7 +96,6 @@ export function useServices(): [Service[], boolean] {
 }
 
 export function useBookings(): [Booking[], boolean] {
-  const queryConstraints = [orderBy('bookingDate', 'desc')];
-  const [bookings, loading] = useCollection<Booking>('bookings', queryConstraints);
+  const [bookings, loading] = useCollection<Booking>('bookings', orderBy('bookingDate', 'desc'));
   return [bookings, loading];
 }

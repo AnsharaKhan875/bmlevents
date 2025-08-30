@@ -23,9 +23,9 @@ export default function DashboardPage() {
   const [sortOption, setSortOption] = useState<SortOption>('featured');
 
   const filteredAndSortedVenues = useMemo(() => {
-    if (!allVenues) return [];
+    if (loading || !allVenues) return [];
     
-    let venues: Venue[] = allVenues.filter((venue) =>
+    let venues: Venue[] = [...allVenues].filter((venue) =>
       venue.name.toLowerCase().includes(searchTerm.toLowerCase())
     );
 
@@ -40,12 +40,13 @@ export default function DashboardPage() {
         venues.sort((a, b) => a.price - b.price);
         break;
       case 'oldest':
+        // Dates are already converted in the hook
         venues.sort((a, b) => (a.dateAdded as Date).getTime() - (b.dateAdded as Date).getTime());
         break;
     }
 
     return venues;
-  }, [allVenues, searchTerm, sortOption]);
+  }, [allVenues, loading, searchTerm, sortOption]);
 
   return (
     <div className="container mx-auto">
