@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import {
   collection,
   onSnapshot,
@@ -18,9 +18,6 @@ import {
   CalendarDays,
   Music,
   Headset,
-  Building2,
-  Tent,
-  Wind,
 } from 'lucide-react';
 import React from 'react';
 
@@ -34,33 +31,31 @@ const iconMap: { [key: string]: React.ElementType } = {
 
 function useCollection<T>(
   collectionName: string,
-  queries?: ((q: Query) => Query)[]
+  queryConstraints: any[] = []
 ): [T[], boolean] {
   const [data, setData] = useState<T[]>([]);
   const [loading, setLoading] = useState(true);
 
+  const memoizedQueryConstraints = useMemo(() => queryConstraints, [JSON.stringify(queryConstraints)]);
+
+
   useEffect(() => {
-    let q: Query<DocumentData> = collection(db, collectionName);
-    if (queries) {
-      queries.forEach((queryFn) => {
-        q = queryFn(q);
-      });
-    }
+    const collRef = collection(db, collectionName);
+    const q = query(collRef, ...memoizedQueryConstraints);
 
     const unsubscribe = onSnapshot(
       q,
       (snapshot) => {
         const result: T[] = snapshot.docs.map((doc) => {
           const docData = doc.data();
-          // Convert Firestore Timestamps to JS Dates
-          const convertedData = Object.keys(docData).reduce((acc, key) => {
+          const convertedData: { [key: string]: any } = {};
+          for (const key in docData) {
             if (docData[key] && typeof docData[key].toDate === 'function') {
-              acc[key] = docData[key].toDate();
+              convertedData[key] = docData[key].toDate();
             } else {
-              acc[key] = docData[key];
+              convertedData[key] = docData[key];
             }
-            return acc;
-          }, {} as any);
+          }
           return { id: doc.id, ...convertedData } as T;
         });
         setData(result);
@@ -73,7 +68,7 @@ function useCollection<T>(
     );
 
     return () => unsubscribe();
-  }, [collectionName, queries]);
+  }, [collectionName, memoizedQueryConstraints]);
 
   return [data, loading];
 }
@@ -81,9 +76,8 @@ function useCollection<T>(
 export function useVenues(
   type?: 'banquet' | 'marquee' | 'lawn'
 ): [Venue[], boolean] {
-  const queries = type ? [(q: Query) => where(q, 'type', '==', type)] : [];
-  const [venues, loading] = useCollection<Venue>('venues', queries);
-  return [venues, loading];
+  const queryConstraints = type ? [where('type', '==', type)] : [];
+  return useCollection<Venue>('venues', queryConstraints);
 }
 
 export function useAllVenues(): [Venue[], boolean] {
@@ -105,8 +99,7 @@ export function useServices(): [Service[], boolean] {
 }
 
 export function useBookings(): [Booking[], boolean] {
-  const [bookings, loading] = useCollection<Booking>('bookings', [
-    (q: Query) => orderBy(q, 'bookingDate', 'desc'),
-  ]);
+  const queryConstraints = [orderBy('bookingDate', 'desc')];
+  const [bookings, loading] = useCollection<Booking>('bookings', queryConstraints);
   return [bookings, loading];
 }
