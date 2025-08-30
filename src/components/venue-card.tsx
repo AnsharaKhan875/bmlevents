@@ -12,6 +12,7 @@ import type { Venue } from '@/lib/types';
 import { Star, Users, CalendarCheck, MapPin } from 'lucide-react';
 import { Badge } from './ui/badge';
 import { venueTypes } from '@/lib/data';
+import { format } from 'date-fns';
 
 type VenueCardProps = {
   venue: Venue;

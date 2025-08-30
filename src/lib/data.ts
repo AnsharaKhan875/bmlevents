@@ -1,7 +1,7 @@
 import type { Venue, Service, Booking, VenueType } from './types';
 import { Paintbrush, Utensils, CalendarDays, Music, Headset, Building2, Tent, Wind } from 'lucide-react';
 
-export const venues: Venue[] = [
+export const venues = [
   {
     id: 1,
     name: 'The Royal Palm',
@@ -108,7 +108,7 @@ export const venues: Venue[] = [
   },
 ];
 
-export const services: Service[] = [
+export const services: Omit<Service, 'icon'> & { icon: React.ElementType }[] = [
   {
     id: 1,
     name: 'Event Decoration',

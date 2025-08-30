@@ -1,8 +1,8 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { venues as allVenues } from '@/lib/data';
 import type { Venue } from '@/lib/types';
+import { useAllVenues } from '@/lib/hooks';
 import { VenueCard } from '@/components/venue-card';
 import { Input } from '@/components/ui/input';
 import {
@@ -13,14 +13,18 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Search } from 'lucide-react';
+import { Skeleton } from '@/components/ui/skeleton';
 
 type SortOption = 'featured' | 'high-to-low' | 'low-to-high' | 'oldest';
 
 export default function DashboardPage() {
+  const [allVenues, loading] = useAllVenues();
   const [searchTerm, setSearchTerm] = useState('');
   const [sortOption, setSortOption] = useState<SortOption>('featured');
 
   const filteredAndSortedVenues = useMemo(() => {
+    if (!allVenues) return [];
+    
     let venues: Venue[] = allVenues.filter((venue) =>
       venue.name.toLowerCase().includes(searchTerm.toLowerCase())
     );
@@ -36,12 +40,13 @@ export default function DashboardPage() {
         venues.sort((a, b) => a.price - b.price);
         break;
       case 'oldest':
-        venues.sort((a, b) => a.dateAdded.getTime() - b.dateAdded.getTime());
+        // Firestore Timestamps need to be converted to numbers for comparison
+        venues.sort((a, b) => a.dateAdded.toMillis() - b.dateAdded.toMillis());
         break;
     }
 
     return venues;
-  }, [searchTerm, sortOption]);
+  }, [allVenues, searchTerm, sortOption]);
 
   return (
     <div className="container mx-auto">
@@ -78,11 +83,32 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {filteredAndSortedVenues.map((venue) => (
-          <VenueCard key={venue.id} venue={venue} />
-        ))}
-      </div>
+      {loading ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {Array.from({ length: 6 }).map((_, i) => (
+                <CardSkeleton key={i} />
+            ))}
+        </div>
+        ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {filteredAndSortedVenues.map((venue) => (
+            <VenueCard key={venue.id} venue={venue} />
+            ))}
+        </div>
+      )}
     </div>
   );
+}
+
+function CardSkeleton() {
+    return (
+        <div className="flex flex-col space-y-3">
+            <Skeleton className="h-[200px] w-full rounded-xl" />
+            <div className="space-y-2 p-4">
+                <Skeleton className="h-6 w-3/4" />
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-1/2" />
+            </div>
+        </div>
+    )
 }
