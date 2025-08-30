@@ -61,6 +61,7 @@ function useCollection<T>(collectionName: string, constraints: QueryConstraint[]
     );
 
     return () => unsubscribe();
+  // The stringified constraints are used to re-run the effect when the query changes.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [collectionName, JSON.stringify(constraints)]);
 
