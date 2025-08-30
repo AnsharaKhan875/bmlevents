@@ -40,8 +40,7 @@ export default function DashboardPage() {
         venues.sort((a, b) => a.price - b.price);
         break;
       case 'oldest':
-        // Firestore Timestamps need to be converted to numbers for comparison
-        venues.sort((a, b) => a.dateAdded.toMillis() - b.dateAdded.toMillis());
+        venues.sort((a, b) => (a.dateAdded as Date).getTime() - (b.dateAdded as Date).getTime());
         break;
     }
 

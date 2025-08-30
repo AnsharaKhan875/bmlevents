@@ -56,7 +56,7 @@ function useCollection<T>(
               convertedData[key] = docData[key];
             }
           }
-          return { id: doc.id, ...convertedData } as T;
+          return { ...convertedData, id: doc.id } as T;
         });
         setData(result);
         setLoading(false);
@@ -81,7 +81,8 @@ export function useVenues(
 }
 
 export function useAllVenues(): [Venue[], boolean] {
-  return useCollection<Venue>('venues');
+  const queryConstraints = [orderBy('dateAdded', 'desc')];
+  return useCollection<Venue>('venues', queryConstraints);
 }
 
 export function useServices(): [Service[], boolean] {

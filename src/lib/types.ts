@@ -3,7 +3,7 @@ import type { Timestamp } from 'firebase/firestore';
 export type VenueType = 'banquet' | 'marquee' | 'lawn';
 
 export type Venue = {
-  id: number;
+  id: string;
   name: string;
   description: string;
   image: string;
@@ -11,13 +11,13 @@ export type Venue = {
   price: number;
   rating: number;
   featured: boolean;
-  dateAdded: Timestamp;
+  dateAdded: Date | Timestamp;
   capacity: number;
   location: string;
 };
 
 export type Service = {
-  id: number;
+  id: string;
   name: string;
   description: string;
   icon: React.ElementType | string;
@@ -28,6 +28,6 @@ export type Booking = {
   customerName: string;
   venueName: string;
   venueType: VenueType;
-  bookingDate: Timestamp;
+  bookingDate: Date | Timestamp;
   status: 'Confirmed' | 'Pending' | 'Cancelled';
 };
