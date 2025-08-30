@@ -11,6 +11,7 @@ export type Venue = {
   featured: boolean;
   dateAdded: Date;
   capacity: number;
+  location: string;
 };
 
 export type Service = {
