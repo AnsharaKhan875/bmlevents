@@ -7,8 +7,6 @@ import {
   query,
   where,
   orderBy,
-  Query,
-  DocumentData,
   QueryConstraint,
 } from 'firebase/firestore';
 import { db } from './firebase';
@@ -30,13 +28,13 @@ const iconMap: { [key: string]: React.ElementType } = {
   Headset,
 };
 
-function useCollection<T>(collectionName: string, ...queryConstraints: QueryConstraint[]): [T[], boolean] {
+function useCollection<T>(collectionName: string, constraints: QueryConstraint[]): [T[], boolean] {
   const [data, setData] = useState<T[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const collRef = collection(db, collectionName);
-    const q = query(collRef, ...queryConstraints);
+    const q = query(collRef, ...constraints);
 
     const unsubscribe = onSnapshot(
       q,
@@ -64,7 +62,7 @@ function useCollection<T>(collectionName: string, ...queryConstraints: QueryCons
 
     return () => unsubscribe();
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [collectionName, JSON.stringify(queryConstraints)]);
+  }, [collectionName, JSON.stringify(constraints)]);
 
   return [data, loading];
 }
@@ -74,15 +72,15 @@ export function useVenues(type?: 'banquet' | 'marquee' | 'lawn'): [Venue[], bool
   if (type) {
     constraints.push(where('type', '==', type));
   }
-  return useCollection<Venue>('venues', ...constraints);
+  return useCollection<Venue>('venues', constraints);
 }
 
 export function useAllVenues(): [Venue[], boolean] {
-  return useCollection<Venue>('venues', orderBy('dateAdded', 'desc'));
+  return useCollection<Venue>('venues', [orderBy('dateAdded', 'desc')]);
 }
 
 export function useServices(): [Service[], boolean] {
-  const [services, loading] = useCollection<Service>('services');
+  const [services, loading] = useCollection<Service>('services', []);
 
   const servicesWithIcons = services.map((service) => {
     const iconName = service.icon as string;
@@ -96,6 +94,6 @@ export function useServices(): [Service[], boolean] {
 }
 
 export function useBookings(): [Booking[], boolean] {
-  const [bookings, loading] = useCollection<Booking>('bookings', orderBy('bookingDate', 'desc'));
+  const [bookings, loading] = useCollection<Booking>('bookings', [orderBy('bookingDate', 'desc')]);
   return [bookings, loading];
 }
