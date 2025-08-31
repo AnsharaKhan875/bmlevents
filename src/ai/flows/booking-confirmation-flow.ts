@@ -18,6 +18,7 @@ const BookingConfirmationInputSchema = z.object({
     .describe(
       'The date of the event in a readable format (e.g., "Saturday, August 17, 2024").'
     ),
+  eventType: z.string().describe('The type of event being booked (e.g., "Wedding", "Birthday Party").'),
 });
 export type BookingConfirmationInput = z.infer<
   typeof BookingConfirmationInputSchema
@@ -47,23 +48,23 @@ const confirmationPrompt = ai.definePrompt({
   output: { schema: BookingConfirmationOutputSchema },
   prompt: `
     You are a friendly and professional booking assistant for BML Events.
-    A customer named "{{customerName}}" has just submitted a booking request for the venue "{{venueName}}" on {{eventDate}}.
+    A customer named "{{customerName}}" has just submitted a booking request for a "{{eventType}}" at the venue "{{venueName}}" on {{eventDate}}.
 
     Your task is to generate the content for a confirmation email and an SMS message.
 
     **For the emailContent:**
     - Start with a warm and personal greeting.
-    - Confirm the booking details clearly (Venue Name, Event Date).
-    - Mention that this is a "provisional booking" and that your team will contact them within 24 hours to finalize everything.
+    - Confirm the booking details clearly (Event Type, Venue Name, Event Date).
+    - Mention that this is a "provisional booking" and that your team will contact them within 24 hours to finalize everything, including payment details.
     - Include contact details for BML Events (e.g., a phone number like +92-300-1234567 and an email like info@bmlevents.com).
     - End with a professional closing.
     - The output MUST be a single block of HTML. Do not use markdown. Use inline styles for basic formatting if needed, but keep it clean and professional. Use <p>, <strong>, and <a> tags.
 
     **For the smsMessage:**
     - Keep it short and friendly (under 160 characters).
-    - Confirm the venue and date.
+    - Confirm the event type, venue and date.
     - Mention that a confirmation email has been sent and the team will be in touch.
-    - Example: "Hi {{customerName}}! Your booking request for {{venueName}} on {{eventDate}} is received. A confirmation email is on its way. The BML Events team will call you soon to confirm. Thank you!"
+    - Example: "Hi {{customerName}}! Your booking request for your {{eventType}} at {{venueName}} on {{eventDate}} is received. A confirmation email is on its way. The BML Events team will call you soon to confirm. Thank you!"
   `,
 });
 

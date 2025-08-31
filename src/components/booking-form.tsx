@@ -6,7 +6,7 @@ import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { format } from 'date-fns';
-import { CalendarIcon, User, Mail, Phone, ArrowRight, ArrowLeft, MessageSquare, MailCheck } from 'lucide-react';
+import { CalendarIcon, User, Mail, Phone, ArrowRight, ArrowLeft, MessageSquare, MailCheck, PartyPopper, CreditCard, Calendar } from 'lucide-react';
 import { useAllVenues } from '@/lib/hooks';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -41,6 +41,18 @@ import { Skeleton } from './ui/skeleton';
 import { getBookingConfirmation, type BookingConfirmationOutput } from '@/ai/flows/booking-confirmation-flow';
 import { Alert, AlertDescription, AlertTitle } from './ui/alert';
 import { Terminal } from 'lucide-react';
+import { RadioGroup, RadioGroupItem } from './ui/radio-group';
+
+const eventTypes = [
+  'Wedding',
+  'Mehndi',
+  'Walima',
+  'Engagement',
+  'Birthday Party',
+  'Corporate Gala',
+  'Anniversary',
+  'Other',
+];
 
 const personalDetailsSchema = z.object({
   fullName: z.string().min(3, 'Full name is required'),
@@ -48,12 +60,24 @@ const personalDetailsSchema = z.object({
   phone: z.string().min(10, 'Invalid phone number'),
 });
 
+const eventDetailsSchema = z.object({
+  eventType: z.string().min(1, 'Please select an event type'),
+});
+
 const bookingDetailsSchema = z.object({
   venueId: z.string().min(1, 'Please select a venue'),
   eventDate: z.date({ required_error: 'Please select an event date' }),
 });
 
-const formSchema = personalDetailsSchema.merge(bookingDetailsSchema);
+const paymentDetailsSchema = z.object({
+  paymentMethod: z.enum(['50-50', '100'], { required_error: 'Please select a payment option'}),
+});
+
+const formSchema = personalDetailsSchema
+    .merge(eventDetailsSchema)
+    .merge(bookingDetailsSchema)
+    .merge(paymentDetailsSchema);
+    
 type FormValues = z.infer<typeof formSchema>;
 
 export function BookingForm() {
@@ -73,8 +97,10 @@ export function BookingForm() {
       fullName: '',
       email: '',
       phone: '',
+      eventType: '',
       venueId: '',
       eventDate: undefined,
+      paymentMethod: undefined,
     },
   });
 
@@ -98,12 +124,15 @@ export function BookingForm() {
             customerName: data.fullName,
             venueName: selectedVenue.name,
             eventDate: format(data.eventDate, 'PPP'),
+            eventType: data.eventType,
         });
         setConfirmation(result);
-        setStep(3); // Move to confirmation step
+        setStep(5); // Move to confirmation step
     } catch (e) {
         console.error(e);
         setSubmissionError("We couldn't process your booking request at this moment. Please try again later.");
+        // If submission fails, stay on the last step of the form to show the error
+        setStep(4);
     } finally {
         setIsSubmitting(false);
     }
@@ -114,6 +143,8 @@ export function BookingForm() {
     if (step === 1) {
         isValid = await form.trigger(['fullName', 'email', 'phone']);
     } else if (step === 2) {
+        isValid = await form.trigger(['eventType']);
+    } else if (step === 3) {
         isValid = await form.trigger(['venueId', 'eventDate']);
     }
     
@@ -161,7 +192,7 @@ export function BookingForm() {
               <CardHeader>
                 <CardTitle className="font-headline text-3xl flex items-center gap-2"><User /> Personal Details</CardTitle>
                 <CardDescription>
-                  Tell us a bit about yourself so we can get in touch. (Step 1 of 2)
+                  Tell us a bit about yourself so we can get in touch. (Step 1 of 4)
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -214,10 +245,51 @@ export function BookingForm() {
           )}
 
           {step === 2 && (
+            <>
+              <CardHeader>
+                <CardTitle className="font-headline text-3xl flex items-center gap-2"><PartyPopper /> Event Details</CardTitle>
+                <CardDescription>What type of event are you planning? (Step 2 of 4)</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <FormField
+                  control={form.control}
+                  name="eventType"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Event Type</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select an event type" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {eventTypes.map(type => (
+                            <SelectItem key={type} value={type}>{type}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </CardContent>
+              <CardFooter className="justify-between">
+                <Button type="button" variant="outline" onClick={prevStep}>
+                  <ArrowLeft className="mr-2" /> Back
+                </Button>
+                <Button type="button" onClick={nextStep}>
+                  Next <ArrowRight className="ml-2" />
+                </Button>
+              </CardFooter>
+            </>
+          )}
+
+          {step === 3 && (
              <>
                 <CardHeader>
-                    <CardTitle className="font-headline text-3xl flex items-center gap-2"><Calendar /> Booking Details</CardTitle>
-                    <CardDescription>Select your desired venue and date. (Step 2 of 2)</CardDescription>
+                    <CardTitle className="font-headline text-3xl flex items-center gap-2"><Calendar /> Venue & Date</CardTitle>
+                    <CardDescription>Select your desired venue and date. (Step 3 of 4)</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
                      <FormField
@@ -282,26 +354,81 @@ export function BookingForm() {
                             </FormItem>
                         )}
                         />
-                     {submissionError && (
-                        <Alert variant="destructive">
-                            <Terminal className="h-4 w-4" />
-                            <AlertTitle>Error</AlertTitle>
-                            <AlertDescription>{submissionError}</AlertDescription>
-                        </Alert>
-                     )}
                 </CardContent>
                 <CardFooter className="justify-between">
                     <Button type="button" variant="outline" onClick={prevStep}>
                         <ArrowLeft className="mr-2" /> Back
                     </Button>
-                    <Button type="submit" disabled={isSubmitting}>
-                        {isSubmitting ? 'Confirming...' : 'Confirm Booking'}
+                    <Button type="button" onClick={nextStep}>
+                        Next <ArrowRight className="ml-2" />
                     </Button>
                 </CardFooter>
              </>
           )}
 
-           {step === 3 && confirmation && (
+          {step === 4 && (
+            <>
+              <CardHeader>
+                <CardTitle className="font-headline text-3xl flex items-center gap-2"><CreditCard /> Payment Details</CardTitle>
+                <CardDescription>Choose how you'd like to pay. (Step 4 of 4)</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <FormField
+                    control={form.control}
+                    name="paymentMethod"
+                    render={({ field }) => (
+                    <FormItem className="space-y-3">
+                        <FormLabel>Payment Option</FormLabel>
+                        <FormControl>
+                        <RadioGroup
+                            onValueChange={field.onChange}
+                            defaultValue={field.value}
+                            className="flex flex-col space-y-2"
+                        >
+                            <FormItem className="flex items-center space-x-3 space-y-0 rounded-md border p-4 hover:bg-accent/50 has-[[data-state=checked]]:bg-accent/80 transition-colors">
+                                <FormControl>
+                                    <RadioGroupItem value="50-50" />
+                                </FormControl>
+                                <FormLabel className="font-normal w-full cursor-pointer">
+                                    <span className="font-semibold">50% Advance, 50% on Event Day</span>
+                                    <p className="text-sm text-muted-foreground">Pay half now to secure your booking, and the remaining half on the day of the event.</p>
+                                </FormLabel>
+                            </FormItem>
+                            <FormItem className="flex items-center space-x-3 space-y-0 rounded-md border p-4 hover:bg-accent/50 has-[[data-state=checked]]:bg-accent/80 transition-colors">
+                                <FormControl>
+                                    <RadioGroupItem value="100" />
+                                </FormControl>
+                                <FormLabel className="font-normal w-full cursor-pointer">
+                                     <span className="font-semibold">100% Advance Payment</span>
+                                    <p className="text-sm text-muted-foreground">Pay the full amount now and get everything settled.</p>
+                                </FormLabel>
+                            </FormItem>
+                        </RadioGroup>
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                {submissionError && (
+                    <Alert variant="destructive" className="mt-4">
+                        <Terminal className="h-4 w-4" />
+                        <AlertTitle>Error</AlertTitle>
+                        <AlertDescription>{submissionError}</AlertDescription>
+                    </Alert>
+                )}
+              </CardContent>
+              <CardFooter className="justify-between">
+                <Button type="button" variant="outline" onClick={prevStep}>
+                  <ArrowLeft className="mr-2" /> Back
+                </Button>
+                <Button type="submit" disabled={isSubmitting}>
+                  {isSubmitting ? 'Confirming...' : 'Confirm Booking'}
+                </Button>
+              </CardFooter>
+            </>
+          )}
+
+           {step === 5 && confirmation && (
                 <div className="p-8 md:p-12 space-y-8">
                     <div className="text-center">
                         <MailCheck className="h-16 w-16 text-green-500 mx-auto mb-4" />
