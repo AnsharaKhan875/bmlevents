@@ -14,8 +14,8 @@ export function Logo(props: SVGProps<SVGSVGElement>) {
         y="50%"
         dominantBaseline="middle"
         textAnchor="middle"
-        fontSize="48"
-        fontWeight="bold"
+        fontSize="64"
+        fontWeight="normal"
         fill="currentColor"
       >
         BML

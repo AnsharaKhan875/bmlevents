@@ -11,7 +11,7 @@ export default {
     extend: {
       fontFamily: {
         body: ['"PT Sans"', 'sans-serif'],
-        headline: ['"Cinzel"', 'serif'],
+        headline: ['"Great Vibes"', 'cursive'],
         code: ['monospace'],
       },
       colors: {
