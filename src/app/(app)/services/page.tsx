@@ -24,7 +24,7 @@ import React, { useState } from 'react';
 import type { Service } from '@/lib/types';
 import {
   getDecorationIdeas,
-  DecorationIdeasOutput,
+  type DecorationIdeasOutput,
 } from '@/ai/flows/decoration-ideas-flow';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Terminal } from 'lucide-react';
