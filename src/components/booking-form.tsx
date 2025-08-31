@@ -6,7 +6,7 @@ import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { format } from 'date-fns';
-import { CalendarIcon, CheckCircle, User, Calendar, Mail, Phone, ArrowRight, ArrowLeft } from 'lucide-react';
+import { CalendarIcon, User, Mail, Phone, ArrowRight, ArrowLeft, MessageSquare, MailCheck } from 'lucide-react';
 import { useAllVenues } from '@/lib/hooks';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -38,6 +38,9 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from './ui/skeleton';
+import { getBookingConfirmation, type BookingConfirmationOutput } from '@/ai/flows/booking-confirmation-flow';
+import { Alert, AlertDescription, AlertTitle } from './ui/alert';
+import { Terminal } from 'lucide-react';
 
 const personalDetailsSchema = z.object({
   fullName: z.string().min(3, 'Full name is required'),
@@ -59,6 +62,10 @@ export function BookingForm() {
   const { toast } = useToast();
 
   const [step, setStep] = useState(1);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [confirmation, setConfirmation] = useState<BookingConfirmationOutput | null>(null);
+  const [submissionError, setSubmissionError] = useState<string | null>(null);
+
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -78,14 +85,28 @@ export function BookingForm() {
     }
   }, [searchParams, form]);
 
-  const onSubmit: SubmitHandler<FormValues> = (data) => {
-    console.log('Form Submitted:', data);
-    setStep(3); // Move to confirmation step
-    toast({
-      title: 'Booking Request Received!',
-      description: `Thank you, ${data.fullName}. We've received your request for ${format(data.eventDate, 'PPP')} and will be in touch shortly.`,
-      variant: 'default',
-    });
+  const onSubmit: SubmitHandler<FormValues> = async (data) => {
+    setIsSubmitting(true);
+    setSubmissionError(null);
+    try {
+        const selectedVenue = venues.find(v => v.id === data.venueId);
+        if (!selectedVenue) {
+            throw new Error("Selected venue not found.");
+        }
+
+        const result = await getBookingConfirmation({
+            customerName: data.fullName,
+            venueName: selectedVenue.name,
+            eventDate: format(data.eventDate, 'PPP'),
+        });
+        setConfirmation(result);
+        setStep(3); // Move to confirmation step
+    } catch (e) {
+        console.error(e);
+        setSubmissionError("We couldn't process your booking request at this moment. Please try again later.");
+    } finally {
+        setIsSubmitting(false);
+    }
   };
 
   const nextStep = async () => {
@@ -102,9 +123,13 @@ export function BookingForm() {
   };
 
   const prevStep = () => setStep(s => s - 1);
-
-  const selectedVenueId = form.watch('venueId');
-  const selectedVenue = venues.find(v => v.id === selectedVenueId);
+  
+  const resetForm = () => {
+    form.reset();
+    setStep(1);
+    setConfirmation(null);
+    setSubmissionError(null);
+  }
 
   if (loadingVenues) {
     return (
@@ -257,24 +282,51 @@ export function BookingForm() {
                             </FormItem>
                         )}
                         />
+                     {submissionError && (
+                        <Alert variant="destructive">
+                            <Terminal className="h-4 w-4" />
+                            <AlertTitle>Error</AlertTitle>
+                            <AlertDescription>{submissionError}</AlertDescription>
+                        </Alert>
+                     )}
                 </CardContent>
                 <CardFooter className="justify-between">
                     <Button type="button" variant="outline" onClick={prevStep}>
                         <ArrowLeft className="mr-2" /> Back
                     </Button>
-                    <Button type="submit">Confirm Booking</Button>
+                    <Button type="submit" disabled={isSubmitting}>
+                        {isSubmitting ? 'Confirming...' : 'Confirm Booking'}
+                    </Button>
                 </CardFooter>
              </>
           )}
 
-           {step === 3 && (
-                <div className="text-center p-8 md:p-12">
-                    <CheckCircle className="h-16 w-16 text-green-500 mx-auto mb-4" />
-                    <h2 className="text-2xl md:text-3xl font-bold text-primary mb-2">Booking Request Sent!</h2>
-                    <p className="text-muted-foreground mb-6 max-w-md mx-auto">
-                        Thank you for your interest. We have received your booking request for the <span className="font-semibold text-primary">{selectedVenue?.name}</span> on <span className="font-semibold text-primary">{form.getValues('eventDate') ? format(form.getValues('eventDate'), 'PPP') : ''}</span>. Our team will contact you shortly via email or phone to confirm the details.
-                    </p>
-                    <Button onClick={() => setStep(1)}>Make Another Booking</Button>
+           {step === 3 && confirmation && (
+                <div className="p-8 md:p-12 space-y-8">
+                    <div className="text-center">
+                        <MailCheck className="h-16 w-16 text-green-500 mx-auto mb-4" />
+                        <h2 className="text-2xl md:text-3xl font-bold text-primary mb-2">Booking Request Sent!</h2>
+                        <p className="text-muted-foreground mb-6 max-w-md mx-auto">
+                            Thank you for your interest! We've sent the following confirmation to your email and phone. Our team will contact you shortly to finalize the details.
+                        </p>
+                    </div>
+
+                    <div className="space-y-6">
+                        {/* Email Confirmation */}
+                        <div className="p-4 border rounded-lg bg-card/50">
+                            <h3 className="font-semibold text-lg mb-2 flex items-center gap-2 text-primary"><Mail /> Email Confirmation</h3>
+                            <div className="text-sm p-4 bg-background rounded prose prose-sm prose-p:text-foreground" dangerouslySetInnerHTML={{ __html: confirmation.emailContent }} />
+                        </div>
+                        
+                        {/* SMS Confirmation */}
+                        <div className="p-4 border rounded-lg bg-card/50">
+                            <h3 className="font-semibold text-lg mb-2 flex items-center gap-2 text-primary"><MessageSquare /> SMS Confirmation</h3>
+                            <p className="text-sm p-4 bg-background rounded">{confirmation.smsMessage}</p>
+                        </div>
+                    </div>
+                    <div className="text-center">
+                        <Button onClick={resetForm}>Make Another Booking</Button>
+                    </div>
                 </div>
             )}
         </form>
