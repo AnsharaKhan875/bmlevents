@@ -28,6 +28,7 @@ import {
 } from '@/ai/flows/decoration-ideas-flow';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Terminal } from 'lucide-react';
+import Image from 'next/image';
 
 const eventTypes = [
   'Mehndi',
@@ -177,7 +178,7 @@ function DecorationDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
-      <DialogContent className="sm:max-w-[625px]">
+      <DialogContent className="sm:max-w-4xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 font-headline text-3xl text-primary">
             <Sparkles />
@@ -190,7 +191,7 @@ function DecorationDialog({
         <div className="grid gap-4 py-4">
           <div className="flex items-center gap-4">
             <Select onValueChange={setEventType} value={eventType}>
-              <SelectTrigger>
+              <SelectTrigger className="md:w-[240px]">
                 <SelectValue placeholder="Select an event type" />
               </SelectTrigger>
               <SelectContent>
@@ -221,24 +222,39 @@ function DecorationDialog({
         </div>
 
         {isLoading && (
-            <div className="space-y-4">
-                <Skeleton className="h-8 w-1/3" />
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-4 w-5/6" />
-                <Skeleton className="h-8 w-1/2 mt-4" />
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-4 w-full" />
+            <div className="grid md:grid-cols-3 gap-6">
+                {Array.from({length: 3}).map((_, i) => (
+                    <div key={i} className="space-y-3">
+                        <Skeleton className="h-[200px] w-full rounded-lg" />
+                        <Skeleton className="h-6 w-2/3" />
+                        <Skeleton className="h-4 w-full" />
+                        <Skeleton className="h-4 w-5/6" />
+                    </div>
+                ))}
             </div>
         )}
 
         {ideas && (
-          <div className="space-y-6 max-h-[50vh] overflow-y-auto pr-4">
-            {ideas.decorationIdeas.map((idea, index) => (
-              <div key={index} className="space-y-1">
-                <h3 className="font-semibold text-primary">{idea.title}</h3>
-                <p className="text-sm text-muted-foreground">{idea.description}</p>
-              </div>
-            ))}
+          <div className="max-h-[60vh] overflow-y-auto pr-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {ideas.decorationIdeas.map((idea, index) => (
+                <div key={index} className="space-y-4">
+                    <div className="overflow-hidden rounded-lg">
+                        <Image 
+                            src={idea.imageUrl}
+                            alt={idea.title}
+                            width={400}
+                            height={400}
+                            className="object-cover w-full h-auto aspect-square transition-transform duration-300 hover:scale-110"
+                        />
+                    </div>
+                    <div className="space-y-1">
+                        <h3 className="font-headline text-2xl text-primary">{idea.title}</h3>
+                        <p className="text-sm text-muted-foreground">{idea.description}</p>
+                    </div>
+                </div>
+                ))}
+            </div>
           </div>
         )}
         <DialogFooter>
