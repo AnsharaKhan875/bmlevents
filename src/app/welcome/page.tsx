@@ -27,7 +27,7 @@ export default function WelcomePage() {
         {/* Manager/Owner Button */}
         <div className="flex flex-col items-center gap-4">
           <button
-            onClick={() => handleNavigation('/admin/dashboard')}
+            onClick={() => handleNavigation('/login')}
             className="relative w-48 h-48 md:w-56 md:h-56 rounded-full bg-primary/20 flex items-center justify-center group transition-transform duration-300 hover:scale-105"
           >
             <div className="absolute inset-0 rounded-full border-4 border-secondary group-hover:border-accent transition-colors"></div>
@@ -42,7 +42,7 @@ export default function WelcomePage() {
         {/* Customer Button */}
         <div className="flex flex-col items-center gap-4">
            <button
-            onClick={() => handleNavigation('/dashboard')}
+            onClick={() => handleNavigation('/login')}
             className="relative w-48 h-48 md:w-56 md:h-56 rounded-full bg-primary/20 flex items-center justify-center group transition-transform duration-300 hover:scale-105"
           >
             <div className="absolute inset-0 rounded-full border-4 border-secondary group-hover:border-accent transition-colors"></div>
