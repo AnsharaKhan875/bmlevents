@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import {
   Card,
   CardContent,
@@ -67,8 +68,10 @@ export function VenueCard({ venue }: VenueCardProps) {
         </p>
       </CardContent>
       <CardFooter className="p-6 pt-0 bg-transparent">
-        <Button className="w-full text-lg bg-primary hover:bg-primary/90">
-          <CalendarCheck className="mr-2 h-5 w-5" /> Book Now
+        <Button asChild className="w-full text-lg bg-primary hover:bg-primary/90">
+            <Link href={`/booking?venueId=${venue.id}`}>
+                <CalendarCheck className="mr-2 h-5 w-5" /> Book Now
+            </Link>
         </Button>
       </CardFooter>
     </Card>

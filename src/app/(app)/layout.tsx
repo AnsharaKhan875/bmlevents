@@ -17,6 +17,7 @@ import {
 import { Logo } from '@/components/logo';
 import {
   Building2,
+  CalendarCheck,
   ConciergeBell,
   Home,
   Info,
@@ -37,6 +38,7 @@ const navItems = [
   { href: '/catering', label: 'Catering', icon: Utensils },
   { href: '/services', label: 'Our Services', icon: ConciergeBell },
   { href: '/about', label: 'About Us', icon: Info },
+  { href: '/booking', label: 'Book Now', icon: CalendarCheck },
 ];
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
