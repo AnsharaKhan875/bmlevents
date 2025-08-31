@@ -1,19 +1,8 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect } from 'react';
 import type { Venue, Service, Booking, VenueType } from './types';
-import { db } from './firebase';
-import {
-  collection,
-  onSnapshot,
-  query,
-  where,
-  Query,
-  DocumentData,
-  Timestamp,
-  orderBy,
-} from 'firebase/firestore';
-import { services as staticServices } from './data';
+import { venues, services, bookings } from './data';
 import {
   Paintbrush,
   Utensils,
@@ -24,9 +13,9 @@ import {
   Car,
   Star,
 } from 'lucide-react';
-import React from 'react';
+import type { ElementType } from 'react';
 
-const iconMap: { [key: string]: React.ElementType } = {
+const iconMap: { [key: string]: ElementType } = {
   Paintbrush,
   Utensils,
   CalendarDays,
@@ -37,83 +26,43 @@ const iconMap: { [key: string]: React.ElementType } = {
   Star,
 };
 
-function processDoc(doc: DocumentData) {
-  const data = doc.data();
-  // Convert Firestore Timestamps to JS Dates
-  for (const key in data) {
-    if (data[key] instanceof Timestamp) {
-      data[key] = data[key].toDate();
-    }
-  }
-  return { id: doc.id, ...data };
-}
-
-function useCollection<T>(path: string, q?: Query): [T[], boolean] {
-  const [data, setData] = useState<T[]>([]);
+// Simulate async data fetching for hooks
+function useStaticData<T>(data: T[]): [T[], boolean] {
   const [loading, setLoading] = useState(true);
-
-  // Memoize the query to prevent re-renders
-  const memoizedQuery = useMemo(() => {
-    if (q) return q;
-    const coll = collection(db, path);
-    return query(coll);
-  }, [path, q]); // This will only re-create the query if the path or query object changes
+  const [resolvedData, setResolvedData] = useState<T[]>([]);
 
   useEffect(() => {
-    setLoading(true);
-    const unsubscribe = onSnapshot(
-      memoizedQuery,
-      (snapshot) => {
-        const result: T[] = [];
-        snapshot.forEach((doc) => {
-          result.push(processDoc(doc) as T);
-        });
-        setData(result);
-        setLoading(false);
-      },
-      (error) => {
-        console.error(`Error fetching collection ${path}:`, error);
-        setLoading(false);
-      }
-    );
+    // Simulate a network delay
+    const timer = setTimeout(() => {
+      setResolvedData(data);
+      setLoading(false);
+    }, 500); // 500ms delay
 
-    return () => unsubscribe();
-  }, [memoizedQuery, path]);
+    return () => clearTimeout(timer);
+  }, [data]);
 
-  return [data, loading];
+  return [resolvedData, loading];
 }
 
 export function useVenues(type: VenueType): [Venue[], boolean] {
-  const venuesCollection = collection(db, 'venues');
-  const venuesQuery = query(venuesCollection, where('type', '==', type));
-  return useCollection<Venue>('venues', venuesQuery);
+  const filteredVenues = venues.filter((venue) => venue.type === type);
+  return useStaticData(filteredVenues);
 }
 
 export function useAllVenues(): [Venue[], boolean] {
-  const venuesCollection = collection(db, 'venues');
-  const venuesQuery = query(venuesCollection, orderBy('dateAdded', 'desc'));
-  return useCollection<Venue>('venues', venuesQuery);
+  const sortedVenues = [...venues].sort((a, b) => b.dateAdded.getTime() - a.dateAdded.getTime());
+  return useStaticData(sortedVenues);
 }
 
 export function useServices(): [Service[], boolean] {
-  // Services can remain static as they don't change often
-  const [servicesWithIcons, setServicesWithIcons] = useState<Service[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const updatedServices = staticServices.map((service) => ({
-      ...service,
-      icon: iconMap[service.icon as string] || Headset,
-    }));
-    setServicesWithIcons(updatedServices);
-    setLoading(false);
-  }, []);
-
-  return [servicesWithIcons, loading];
+  const servicesWithIcons = services.map((service) => ({
+    ...service,
+    icon: iconMap[service.icon as string] || Headset,
+  }));
+  return useStaticData(servicesWithIcons);
 }
 
 export function useBookings(): [Booking[], boolean] {
-  const bookingsCollection = collection(db, 'bookings');
-  const bookingsQuery = query(bookingsCollection, orderBy('bookingDate', 'desc'));
-  return useCollection<Booking>('bookings', bookingsQuery);
+    const sortedBookings = [...bookings].sort((a, b) => b.bookingDate.getTime() - a.bookingDate.getTime());
+    return useStaticData(sortedBookings);
 }
