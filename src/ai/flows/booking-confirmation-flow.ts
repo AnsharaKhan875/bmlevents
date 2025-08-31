@@ -9,6 +9,7 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
+import { sendEmail, sendSms } from '@/services/notification-service';
 
 const BookingConfirmationInputSchema = z.object({
   customerName: z.string().describe('The full name of the customer.'),
@@ -18,7 +19,11 @@ const BookingConfirmationInputSchema = z.object({
     .describe(
       'The date of the event in a readable format (e.g., "Saturday, August 17, 2024").'
     ),
-  eventType: z.string().describe('The type of event being booked (e.g., "Wedding", "Birthday Party").'),
+  eventType: z
+    .string()
+    .describe('The type of event being booked (e.g., "Wedding", "Birthday Party").'),
+  email: z.string().email().describe('The customer\'s email address.'),
+  phone: z.string().describe('The customer\'s phone number.'),
 });
 export type BookingConfirmationInput = z.infer<
   typeof BookingConfirmationInputSchema
@@ -44,7 +49,7 @@ export async function getBookingConfirmation(
 
 const confirmationPrompt = ai.definePrompt({
   name: 'bookingConfirmationPrompt',
-  input: { schema: BookingConfirmationInputSchema },
+  input: { schema: BookingConfirmationInputSchema.omit({ email: true, phone: true }) },
   output: { schema: BookingConfirmationOutputSchema },
   prompt: `
     You are a friendly and professional booking assistant for BML Events.
@@ -75,10 +80,26 @@ const bookingConfirmationFlow = ai.defineFlow(
     outputSchema: BookingConfirmationOutputSchema,
   },
   async (input) => {
+    // 1. Generate the content for the messages
     const { output } = await confirmationPrompt(input);
     if (!output) {
-      throw new Error('Failed to generate booking confirmation.');
+      throw new Error('Failed to generate booking confirmation content.');
     }
+
+    // 2. "Send" the notifications using the notification service
+    // In a real app, these would make API calls to services like SendGrid or Twilio.
+    await sendEmail({
+        to: input.email,
+        subject: `Booking Confirmation for your ${input.eventType} at ${input.venueName}`,
+        html: output.emailContent,
+    });
+    
+    await sendSms({
+        to: input.phone,
+        body: output.smsMessage,
+    });
+
+    // 3. Return the generated content to the UI
     return output;
   }
 );

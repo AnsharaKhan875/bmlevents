@@ -125,6 +125,8 @@ export function BookingForm() {
             venueName: selectedVenue.name,
             eventDate: format(data.eventDate, 'PPP'),
             eventType: data.eventType,
+            email: data.email,
+            phone: data.phone,
         });
         setConfirmation(result);
         setStep(5); // Move to confirmation step
