@@ -10,12 +10,12 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 
-export const DecorationIdeasInputSchema = z.object({
+const DecorationIdeasInputSchema = z.object({
   eventType: z.string().describe('The type of event, e.g., Mehndi, Walima, Corporate Gala.'),
 });
 export type DecorationIdeasInput = z.infer<typeof DecorationIdeasInputSchema>;
 
-export const DecorationIdeasOutputSchema = z.object({
+const DecorationIdeasOutputSchema = z.object({
   decorationIdeas: z.array(
     z.object({
       title: z.string().describe('A catchy title for the decoration theme or idea.'),
