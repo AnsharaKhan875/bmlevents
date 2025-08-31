@@ -31,3 +31,13 @@ export type Booking = {
   bookingDate: Date;
   status: 'Confirmed' | 'Pending' | 'Cancelled';
 };
+
+export type CateringCategory = 'Breakfast' | 'Lunch' | 'Dinner' | 'Beverages';
+
+export type CateringItem = {
+    id: string;
+    name: string;
+    description: string;
+    image: string;
+    category: CateringCategory;
+};

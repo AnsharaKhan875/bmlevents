@@ -23,6 +23,7 @@ import {
   LogIn,
   PanelLeft,
   Tent,
+  Utensils,
   Wind,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -33,6 +34,7 @@ const navItems = [
   { href: '/banquets', label: 'Banquets', icon: Building2 },
   { href: '/marquees', label: 'Marquees', icon: Tent },
   { href: '/lawns', label: 'Lawns', icon: Wind },
+  { href: '/catering', label: 'Catering', icon: Utensils },
   { href: '/services', label: 'Our Services', icon: ConciergeBell },
   { href: '/about', label: 'About Us', icon: Info },
 ];

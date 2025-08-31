@@ -29,6 +29,7 @@ import {
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Terminal } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 const eventTypes = [
   'Mehndi',
@@ -48,12 +49,56 @@ export default function ServicesPage() {
   const [selectedService, setSelectedService] = useState<Service | null>(null);
 
   const handleCardClick = (service: Service) => {
-    if (service.id === '1') {
-      // Event Decoration
+    if (service.id === '1') { // Event Decoration
       setSelectedService(service);
       setIsDialogOpen(true);
     }
-    // For other services, do nothing for now
+    // For other services, they will be links
+  };
+
+  const renderCardContent = (service: Service) => {
+    const IconComponent = service.icon as React.ElementType;
+    const isDecorationService = service.id === '1';
+    const isCateringService = service.id === '2';
+
+    const card = (
+      <Card
+        onClick={() => isDecorationService && handleCardClick(service)}
+        className={`text-center shadow-lg transition-shadow duration-300 h-full flex flex-col ${
+          isDecorationService || isCateringService
+            ? 'hover:shadow-2xl hover:scale-105 cursor-pointer'
+            : ''
+        }`}
+      >
+        <CardHeader>
+          <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit">
+            <IconComponent className="h-10 w-10 text-primary" />
+          </div>
+        </CardHeader>
+        <CardContent className="flex-grow flex flex-col justify-between">
+          <div>
+            <CardTitle className="font-headline text-2xl mb-2 text-primary">
+              {service.name}
+            </CardTitle>
+            <p className="text-muted-foreground">
+              {service.description}
+            </p>
+          </div>
+          {isDecorationService && (
+              <div className="flex items-center justify-center mt-4 text-sm font-medium text-accent">
+                  <Sparkles className="h-4 w-4 mr-2"/>
+                  Try AI Idea Generator
+              </div>
+          )}
+        </CardContent>
+      </Card>
+    );
+
+    if (isCateringService) {
+        return <Link href="/catering" className="h-full">{card}</Link>;
+    }
+
+    return card;
   };
 
   return (
@@ -65,44 +110,14 @@ export default function ServicesPage() {
           Everything you need to make your event unforgettable.
         </p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
         {loading
-          ? Array.from({ length: 6 }).map((_, i) => <ServiceCardSkeleton key={i} />)
-          : services.map((service) => {
-              const IconComponent = service.icon as React.ElementType;
-              const isClickable = service.id === '1';
-              return (
-                <Card
-                  key={service.id}
-                  onClick={() => isClickable && handleCardClick(service)}
-                  className={`text-center shadow-lg transition-shadow duration-300 ${
-                    isClickable
-                      ? 'hover:shadow-2xl hover:scale-105 cursor-pointer'
-                      : ''
-                  }`}
-                >
-                  <CardHeader>
-                    <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit">
-                      <IconComponent className="h-10 w-10 text-primary" />
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <CardTitle className="font-headline text-2xl mb-2 text-primary">
-                      {service.name}
-                    </CardTitle>
-                    <p className="text-muted-foreground">
-                      {service.description}
-                    </p>
-                    {isClickable && (
-                        <div className="flex items-center justify-center mt-4 text-sm font-medium text-accent">
-                            <Sparkles className="h-4 w-4 mr-2"/>
-                            Try AI Idea Generator
-                        </div>
-                    )}
-                  </CardContent>
-                </Card>
-              );
-            })}
+          ? Array.from({ length: 8 }).map((_, i) => <ServiceCardSkeleton key={i} />)
+          : services.map((service) => (
+              <div key={service.id}>
+                {renderCardContent(service)}
+              </div>
+            ))}
       </div>
       {selectedService && (
         <DecorationDialog

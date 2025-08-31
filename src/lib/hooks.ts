@@ -1,8 +1,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import type { Venue, Service, Booking, VenueType } from './types';
+import type { Venue, Service, Booking, VenueType, CateringItem } from './types';
 import { venues, services, bookings } from './data';
+import { cateringItems } from './catering-data';
 import {
   Paintbrush,
   Utensils,
@@ -65,4 +66,8 @@ export function useServices(): [Service[], boolean] {
 export function useBookings(): [Booking[], boolean] {
     const sortedBookings = [...bookings].sort((a, b) => b.bookingDate.getTime() - a.bookingDate.getTime());
     return useStaticData(sortedBookings);
+}
+
+export function useCateringMenu(): [CateringItem[], boolean] {
+    return useStaticData(cateringItems);
 }
