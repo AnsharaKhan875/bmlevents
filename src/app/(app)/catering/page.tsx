@@ -11,7 +11,7 @@ import type { CateringItem, CateringCategory } from '@/lib/types';
 export default function CateringPage() {
   const [menuItems, loading] = useCateringMenu();
 
-  const categories: CateringCategory[] = ['Breakfast', 'Lunch', 'Dinner', 'Beverages'];
+  const categories: CateringCategory[] = ['Breakfast', 'Lunch', 'Dinner', 'Desserts', 'Beverages'];
 
   const filteredMenu = (category: CateringCategory) => {
     return menuItems.filter((item) => item.category === category);
@@ -28,7 +28,7 @@ export default function CateringPage() {
       </div>
 
       <Tabs defaultValue="Lunch" className="w-full">
-        <TabsList className="grid w-full grid-cols-4 max-w-2xl mx-auto">
+        <TabsList className="grid w-full grid-cols-5 max-w-3xl mx-auto">
             {categories.map(category => (
                  <TabsTrigger key={category} value={category}>{category}</TabsTrigger>
             ))}

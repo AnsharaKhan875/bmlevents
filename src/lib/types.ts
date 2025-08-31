@@ -32,7 +32,7 @@ export type Booking = {
   status: 'Confirmed' | 'Pending' | 'Cancelled';
 };
 
-export type CateringCategory = 'Breakfast' | 'Lunch' | 'Dinner' | 'Beverages';
+export type CateringCategory = 'Breakfast' | 'Lunch' | 'Dinner' | 'Desserts' | 'Beverages';
 
 export type CateringItem = {
     id: string;

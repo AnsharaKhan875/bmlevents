@@ -1,3 +1,4 @@
+
 import type { CateringItem } from './types';
 
 export const cateringItems: CateringItem[] = [
@@ -25,10 +26,10 @@ export const cateringItems: CateringItem[] = [
   },
   {
     id: 'b4',
-    name: 'Chai',
-    description: 'The quintessential Pakistani tea, a strong and milky brew, often flavored with cardamom.',
-    image: 'https://picsum.photos/seed/chai/400/300',
-    category: 'Beverages',
+    name: 'Paya',
+    description: 'A traditional breakfast dish, slow-cooked goat or cow trotters in a spicy, soupy curry. Best enjoyed with hot naan.',
+    image: 'https://picsum.photos/seed/paya/400/300',
+    category: 'Breakfast',
   },
 
   // Lunch
@@ -67,42 +68,114 @@ export const cateringItems: CateringItem[] = [
     image: 'https://picsum.photos/seed/seekhkebab/400/300',
     category: 'Lunch',
   },
+  {
+    id: 'l6',
+    name: 'Malai Boti',
+    description: 'Boneless chicken pieces marinated in a creamy, mildly spiced mixture, then grilled to tender perfection.',
+    image: 'https://picsum.photos/seed/malaiboti/400/300',
+    category: 'Lunch',
+  },
+  {
+    id: 'l7',
+    name: 'Samosa & Spring Rolls',
+    description: 'Classic crispy appetizers; triangular pastries filled with spiced potatoes/meat and cylindrical rolls with vegetables.',
+    image: 'https://picsum.photos/seed/samosaroll/400/300',
+    category: 'Lunch',
+  },
 
   // Dinner
   {
     id: 'd1',
-    name: 'Chicken Tikka Masala',
-    description: 'Grilled chicken chunks (tikka) in a creamy, spiced tomato sauce. A popular dish worldwide.',
-    image: 'https://picsum.photos/seed/tikkamasala/400/300',
+    name: 'Mutton Qorma',
+    description: 'A rich and aromatic curry made with mutton, yogurt, fried onions, and a blend of traditional spices.',
+    image: 'https://picsum.photos/seed/qorma/400/300',
     category: 'Dinner',
   },
   {
     id: 'd2',
-    name: 'Peshawari Charsi Karahi',
-    description: 'A specialty from Peshawar, this karahi is known for its simple yet robust flavor, cooked with lamb fat, tomatoes, and green chilies.',
-    image: 'https://picsum.photos/seed/charsikarahi/400/300',
+    name: 'White Chicken Karahi',
+    description: 'A creamy and savory chicken karahi made with yogurt, cream, and white pepper, offering a milder flavor profile.',
+    image: 'https://picsum.photos/seed/whitekarahi/400/300',
     category: 'Dinner',
   },
   {
     id: 'd3',
-    name: 'Brain Masala',
-    description: 'A unique delicacy of lamb or goat brain cooked in a spicy, thick gravy. A must-try for adventurous foodies.',
-    image: 'https://picsum.photos/seed/brainmasala/400/300',
+    name: 'Chicken Handi',
+    description: 'A delicious, creamy chicken curry cooked in a traditional clay pot (handi), which imparts a unique flavor.',
+    image: 'https://picsum.photos/seed/chickenhandi/400/300',
     category: 'Dinner',
   },
   {
     id: 'd4',
     name: 'Sajji',
-    description: 'Whole chicken or lamb, marinated in spices and roasted over coals. A Balochi specialty.',
+    description: 'Whole chicken or lamb, marinated in spices and roasted over coals. A Balochi specialty known for its smoky flavor.',
     image: 'https://picsum.photos/seed/sajji/400/300',
     category: 'Dinner',
   },
-   {
+  {
     id: 'd5',
     name: 'Roghni Naan',
-    description: 'A soft, enriched flatbread brushed with milk and butter, often topped with sesame seeds.',
+    description: 'A soft, enriched flatbread brushed with milk and butter, often topped with sesame seeds, perfect for dipping in curries.',
     image: 'https://picsum.photos/seed/roghninaan/400/300',
     category: 'Dinner',
+  },
+  {
+    id: 'd6',
+    name: 'Reshmi Kebab',
+    description: 'Succulent minced chicken kebabs, so soft they melt in your mouth, delicately flavored with spices and cream.',
+    image: 'https://picsum.photos/seed/reshmikebab/400/300',
+    category: 'Dinner',
+  },
+  {
+    id: 'd7',
+    name: 'Fish Pakora / Finger Fish',
+    description: 'Boneless fish pieces, marinated in spices, coated in gram flour batter, and deep-fried to a crispy golden brown.',
+    image: 'https://picsum.photos/seed/fishpakora/400/300',
+    category: 'Dinner',
+  },
+  
+  // Desserts
+  {
+    id: 'des1',
+    name: 'Gulab Jamun',
+    description: 'Soft, spongy balls made of milk solids, soaked in a fragrant sugar syrup flavored with cardamom and rose water.',
+    image: 'https://picsum.photos/seed/gulabjamun/400/300',
+    category: 'Desserts',
+  },
+  {
+    id: 'des2',
+    name: 'Ras Malai',
+    description: 'Soft paneer (cottage cheese) patties immersed in a chilled, sweet, and creamy milk syrup, garnished with nuts.',
+    image: 'https://picsum.photos/seed/rasmalai/400/300',
+    category: 'Desserts',
+  },
+  {
+    id: 'des3',
+    name: 'Kheer',
+    description: 'A traditional rice pudding made with milk, rice, sugar, and flavored with cardamom, saffron, and nuts.',
+    image: 'https://picsum.photos/seed/kheer/400/300',
+    category: 'Desserts',
+  },
+  {
+    id: 'des4',
+    name: 'Gajar ka Halwa',
+    description: 'A rich dessert made from grated carrots, slow-cooked in milk and ghee, sweetened and garnished with nuts.',
+    image: 'https://picsum.photos/seed/gajarhalwa/400/300',
+    category: 'Desserts',
+  },
+  {
+    id: 'des5',
+    name: 'Kulfi Falooda',
+    description: 'A popular cold dessert with traditional Pakistani ice cream (kulfi), vermicelli noodles (falooda), and rose syrup.',
+    image: 'https://picsum.photos/seed/kulfifalooda/400/300',
+    category: 'Desserts',
+  },
+  {
+    id: 'des6',
+    name: 'Jalebi',
+    description: 'Crispy, chewy, spiral-shaped sweets made by deep-frying a fermented batter and soaking it in sugar syrup.',
+    image: 'https://picsum.photos/seed/jalebi/400/300',
+    category: 'Desserts',
   },
 
   // Beverages
@@ -115,9 +188,9 @@ export const cateringItems: CateringItem[] = [
   },
   {
     id: 'bev2',
-    name: 'Natural Fruit Juices',
-    description: 'A selection of fresh natural juices including apple, peach, and other seasonal fruits.',
-    image: 'https://picsum.photos/seed/fruitjuice/400/300',
+    name: 'Mint Margarita',
+    description: 'A refreshing and tangy frozen drink made with fresh mint, lime juice, and a hint of salt.',
+    image: 'https://picsum.photos/seed/margarita/400/300',
     category: 'Beverages',
   },
   {
@@ -125,6 +198,20 @@ export const cateringItems: CateringItem[] = [
     name: 'Cold Drinks',
     description: 'Assorted soft drinks (Coke, Sprite, etc.) and mineral water to quench your thirst.',
     image: 'https://picsum.photos/seed/colddrinks/400/300',
+    category: 'Beverages',
+  },
+  {
+    id: 'bev4',
+    name: 'Tea / Green Tea',
+    description: 'Classic hot beverages; strong, milky tea or light, refreshing green tea served after a meal.',
+    image: 'https://picsum.photos/seed/greentea/400/300',
+    category: 'Beverages',
+  },
+  {
+    id: 'bev5',
+    name: 'Kashmiri Chai',
+    description: 'A unique pink tea from Kashmir, with a rich, creamy, and slightly salty taste, garnished with nuts.',
+    image: 'https://picsum.photos/seed/kashmirichai/400/300',
     category: 'Beverages',
   },
 ];
