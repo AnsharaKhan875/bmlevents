@@ -64,20 +64,15 @@ const decorationIdeasFlow = ai.defineFlow(
       throw new Error('Failed to generate decoration ideas.');
     }
 
-    // 2. Generate an image for each idea in parallel.
-    const ideasWithImages = await Promise.all(
-      textOutput.decorationIdeas.map(async (idea) => {
-        const { media } = await ai.generate({
-          model: 'googleai/imagen-4.0-fast-generate-001',
-          prompt: idea.imagePrompt,
-        });
-
+    // 2. Generate a placeholder image for each idea.
+    const ideasWithImages = textOutput.decorationIdeas.map((idea, index) => {
+        // Use a placeholder image to avoid billing errors with Imagen
+        const imageUrl = `https://picsum.photos/seed/${input.eventType}${index}/400/400`;
         return {
           ...idea,
-          imageUrl: media.url!, // The URL is a data URI
+          imageUrl: imageUrl,
         };
-      })
-    );
+      });
 
     return { decorationIdeas: ideasWithImages };
   }
