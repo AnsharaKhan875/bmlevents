@@ -6,7 +6,7 @@ import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { format } from 'date-fns';
-import { CalendarIcon, User, Mail, Phone, ArrowRight, ArrowLeft, MessageSquare, MailCheck, PartyPopper, CreditCard, Calendar, Utensils, ChefHat, CheckSquare } from 'lucide-react';
+import { CalendarIcon, User, Mail, Phone, ArrowRight, ArrowLeft, MessageSquare, MailCheck, PartyPopper, CreditCard, Calendar, Utensils, ChefHat, Upload } from 'lucide-react';
 import { useAllVenues } from '@/lib/hooks';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -42,7 +42,6 @@ import { getBookingConfirmation, type BookingConfirmationOutput } from '@/ai/flo
 import { Alert, AlertDescription, AlertTitle } from './ui/alert';
 import { Terminal } from 'lucide-react';
 import { RadioGroup, RadioGroupItem } from './ui/radio-group';
-import { Checkbox } from './ui/checkbox';
 import Link from 'next/link';
 
 
@@ -78,9 +77,9 @@ const menuSelectionSchema = z.object({
 
 const paymentDetailsSchema = z.object({
   paymentMethod: z.enum(['50-50', '100'], { required_error: 'Please select a payment option'}),
-  paymentConfirmation: z.boolean().refine(val => val === true, {
-    message: "You must confirm the payment to proceed."
-  }),
+  paymentScreenshot: z.any().refine(
+    (files) => files?.length == 1, { message: "A screenshot of your payment is required." }
+  ),
 });
 
 const formSchema = personalDetailsSchema
@@ -114,7 +113,7 @@ export function BookingForm() {
       eventDate: undefined,
       cateringChoice: undefined,
       paymentMethod: undefined,
-      paymentConfirmation: false,
+      paymentScreenshot: undefined,
     },
   });
 
@@ -459,7 +458,7 @@ export function BookingForm() {
                         <RadioGroup
                             onValueChange={(value) => {
                                 field.onChange(value)
-                                form.setValue('paymentConfirmation', false); // Reset confirmation on change
+                                form.setValue('paymentScreenshot', undefined); // Reset screenshot on change
                             }}
                             defaultValue={field.value}
                             className="flex flex-col space-y-2"
@@ -493,7 +492,7 @@ export function BookingForm() {
                     <div className="space-y-4 p-4 border-l-4 border-primary bg-primary/10 rounded-r-lg">
                         <h4 className="font-semibold text-primary">Payment Instructions</h4>
                         <p className="text-sm text-muted-foreground">
-                            Please transfer the required amount to one of the accounts below. After the transfer, check the box to confirm your booking.
+                            Please transfer the required amount to one of the accounts below. After the transfer, upload a screenshot to confirm your booking.
                         </p>
                         <div className="text-xs grid grid-cols-2 gap-4">
                             <div>
@@ -512,23 +511,21 @@ export function BookingForm() {
                                 </ul>
                             </div>
                         </div>
-                        <FormField
+                         <FormField
                             control={form.control}
-                            name="paymentConfirmation"
+                            name="paymentScreenshot"
                             render={({ field }) => (
-                                <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 mt-4">
-                                <FormControl>
-                                    <Checkbox
-                                        checked={field.value}
-                                        onCheckedChange={field.onChange}
-                                    />
-                                </FormControl>
-                                <div className="space-y-1 leading-none">
-                                    <FormLabel>
-                                        I have completed the payment transaction.
-                                    </FormLabel>
-                                    <FormMessage className="text-xs" />
-                                </div>
+                                <FormItem>
+                                    <FormLabel className="flex items-center gap-2"><Upload /> Upload Payment Screenshot</FormLabel>
+                                    <FormControl>
+                                        <Input 
+                                            type="file" 
+                                            accept="image/*"
+                                            onChange={(e) => field.onChange(e.target.files)}
+                                            className="file:text-primary file:font-semibold"
+                                        />
+                                    </FormControl>
+                                    <FormMessage />
                                 </FormItem>
                             )}
                         />
@@ -547,7 +544,7 @@ export function BookingForm() {
                 <Button type="button" variant="outline" onClick={prevStep}>
                   <ArrowLeft className="mr-2" /> Back
                 </Button>
-                <Button type="submit" disabled={isSubmitting || !form.watch('paymentMethod')}>
+                <Button type="submit" disabled={isSubmitting || !form.watch('paymentMethod') || !form.watch('paymentScreenshot')}>
                   {isSubmitting ? 'Confirming...' : 'Confirm Booking'}
                 </Button>
               </CardFooter>
