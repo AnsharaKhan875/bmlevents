@@ -3,25 +3,37 @@
  * @fileOverview An AI flow for generating booking confirmation messages.
  *
  * - getBookingConfirmation - A function that generates email and SMS confirmation messages.
- * - BookingConfirmationInput - The input type for the getBookingConfirmation function.
+ * - BookingConfirmationInput - The input type for the getBookingCofirmation function.
  * - BookingConfirmationOutput - The return type for the getBookingConfirmation function.
  */
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 
-export const BookingConfirmationInputSchema = z.object({
+const BookingConfirmationInputSchema = z.object({
   customerName: z.string().describe('The full name of the customer.'),
   venueName: z.string().describe('The name of the venue being booked.'),
-  eventDate: z.string().describe('The date of the event in a readable format (e.g., "Saturday, August 17, 2024").'),
+  eventDate: z
+    .string()
+    .describe(
+      'The date of the event in a readable format (e.g., "Saturday, August 17, 2024").'
+    ),
 });
-export type BookingConfirmationInput = z.infer<typeof BookingConfirmationInputSchema>;
+export type BookingConfirmationInput = z.infer<
+  typeof BookingConfirmationInputSchema
+>;
 
 const BookingConfirmationOutputSchema = z.object({
-  emailContent: z.string().describe('The full HTML content for a professional confirmation email.'),
-  smsMessage: z.string().describe('A concise and friendly SMS confirmation message.'),
+  emailContent: z
+    .string()
+    .describe('The full HTML content for a professional confirmation email.'),
+  smsMessage: z
+    .string()
+    .describe('A concise and friendly SMS confirmation message.'),
 });
-export type BookingConfirmationOutput = z.infer<typeof BookingConfirmationOutputSchema>;
+export type BookingConfirmationOutput = z.infer<
+  typeof BookingConfirmationOutputSchema
+>;
 
 export async function getBookingConfirmation(
   input: BookingConfirmationInput
