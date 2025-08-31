@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import type { Venue } from '@/lib/types';
 import { useAllVenues } from '@/lib/hooks';
 import { VenueCard } from '@/components/venue-card';
@@ -21,6 +21,11 @@ export default function DashboardPage() {
   const [allVenues, loading] = useAllVenues();
   const [searchTerm, setSearchTerm] = useState('');
   const [sortOption, setSortOption] = useState<SortOption>('featured');
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const filteredAndSortedVenues = useMemo(() => {
     if (loading || !allVenues) return [];
@@ -40,12 +45,37 @@ export default function DashboardPage() {
         venues.sort((a, b) => a.price - b.price);
         break;
       case 'oldest':
-        venues.sort((a, b) => (a.dateAdded as Date).getTime() - (b.dateAdded as Date).getTime());
+        // Ensure dateAdded is a Date object for correct comparison
+        venues.sort((a, b) => new Date(a.dateAdded as any).getTime() - new Date(b.dateAdded as any).getTime());
         break;
     }
 
     return venues;
   }, [allVenues, loading, searchTerm, sortOption]);
+
+  if (!isMounted || loading) {
+    return (
+      <div className="container mx-auto">
+         <div className="mb-8 text-center">
+            <Skeleton className="h-12 w-3/4 mx-auto mb-2" />
+            <Skeleton className="h-6 w-1/2 mx-auto" />
+        </div>
+        <div className="mb-8 flex flex-col md:flex-row gap-4 justify-between items-center p-4 rounded-lg shadow-md bg-card border">
+            <div className="relative w-full md:w-1/2 lg:w-1/3">
+                <Skeleton className="h-10 w-full" />
+            </div>
+            <div className="w-full md:w-auto">
+                <Skeleton className="h-10 w-full md:w-[200px]" />
+            </div>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {Array.from({ length: 6 }).map((_, i) => (
+                <CardSkeleton key={i} />
+            ))}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="container mx-auto">
@@ -82,19 +112,11 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {Array.from({ length: 6 }).map((_, i) => (
-                <CardSkeleton key={i} />
-            ))}
-        </div>
-        ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredAndSortedVenues.map((venue) => (
             <VenueCard key={venue.id} venue={venue} />
             ))}
         </div>
-      )}
     </div>
   );
 }
