@@ -115,16 +115,16 @@ export const cateringItems: CateringItem[] = [
   },
   {
     id: 'bev2',
-    name: 'Sugarcane Juice',
-    description: 'Freshly squeezed sugarcane juice, often mixed with ginger and lime. A refreshing street-side favorite.',
-    image: 'https://picsum.photos/seed/gannekaras/400/300',
+    name: 'Natural Fruit Juices',
+    description: 'A selection of fresh natural juices including apple, peach, and other seasonal fruits.',
+    image: 'https://picsum.photos/seed/fruitjuice/400/300',
     category: 'Beverages',
   },
   {
     id: 'bev3',
-    name: 'Rooh Afza',
-    description: 'A popular fruit and herbal concentrate mixed with water or milk to create a sweet, ruby-red drink.',
-    image: 'https://picsum.photos/seed/roohafza/400/300',
+    name: 'Cold Drinks',
+    description: 'Assorted soft drinks (Coke, Sprite, etc.) and mineral water to quench your thirst.',
+    image: 'https://picsum.photos/seed/colddrinks/400/300',
     category: 'Beverages',
   },
 ];
