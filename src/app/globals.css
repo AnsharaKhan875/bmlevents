@@ -9,11 +9,11 @@ body {
 @layer base {
   :root {
     --background: 345 35% 12%;
-    --foreground: 45 50% 95%;
+    --foreground: 45 85% 95%;
     --card: 345 35% 10%;
-    --card-foreground: 45 50% 95%;
+    --card-foreground: 45 85% 95%;
     --popover: 345 35% 10%;
-    --popover-foreground: 45 50% 95%;
+    --popover-foreground: 45 85% 95%;
     --primary: 345 40% 65%;
     --primary-foreground: 345 40% 10%;
     --secondary: 345 30% 30%;
@@ -21,7 +21,7 @@ body {
     --muted: 345 30% 25%;
     --muted-foreground: 345 10% 60%;
     --accent: 345 40% 55%;
-    --accent-foreground: 45 50% 95%;
+    --accent-foreground: 45 85% 95%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 60 33% 98%;
     --border: 345 35% 20%;
@@ -44,11 +44,11 @@ body {
   }
   .dark {
     --background: 345 35% 12%;
-    --foreground: 45 50% 95%;
+    --foreground: 45 85% 95%;
     --card: 345 35% 10%;
-    --card-foreground: 45 50% 95%;
+    --card-foreground: 45 85% 95%;
     --popover: 345 35% 10%;
-    --popover-foreground: 45 50% 95%;
+    --popover-foreground: 45 85% 95%;
     --primary: 345 40% 65%;
     --primary-foreground: 345 40% 10%;
     --secondary: 345 30% 30%;
@@ -56,7 +56,7 @@ body {
     --muted: 345 30% 25%;
     --muted-foreground: 345 10% 60%;
     --accent: 345 40% 55%;
-    --accent-foreground: 45 50% 95%;
+    --accent-foreground: 45 85% 95%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 60 33% 98%;
     --border: 345 35% 20%;
