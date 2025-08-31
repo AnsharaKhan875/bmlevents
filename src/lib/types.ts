@@ -1,4 +1,4 @@
-import type { Timestamp } from 'firebase/firestore';
+import type { SVGProps } from 'react';
 
 export type VenueType = 'banquet' | 'marquee' | 'lawn';
 
@@ -11,7 +11,7 @@ export type Venue = {
   price: number;
   rating: number;
   featured: boolean;
-  dateAdded: Date | Timestamp;
+  dateAdded: Date;
   capacity: number;
   location: string;
 };
@@ -28,6 +28,6 @@ export type Booking = {
   customerName: string;
   venueName: string;
   venueType: VenueType;
-  bookingDate: Date | Timestamp;
+  bookingDate: Date;
   status: 'Confirmed' | 'Pending' | 'Cancelled';
 };

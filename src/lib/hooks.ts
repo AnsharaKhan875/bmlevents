@@ -1,16 +1,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import {
-  collection,
-  onSnapshot,
-  query,
-  where,
-  orderBy,
-  QueryConstraint,
-} from 'firebase/firestore';
-import { db } from './firebase';
 import type { Venue, Service, Booking, VenueType } from './types';
+import { venues, services, bookings } from './data';
 import {
   Paintbrush,
   Utensils,
@@ -28,70 +20,84 @@ const iconMap: { [key: string]: React.ElementType } = {
   Headset,
 };
 
-function useCollection<T>(collectionName: string, constraints: QueryConstraint[]): [T[], boolean] {
-  const [data, setData] = useState<T[]>([]);
+// Generic hook to simulate async data fetching from static data
+function useStaticData<T>(data: T[]): [T[], boolean] {
+  const [items, setItems] = useState<T[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const collRef = collection(db, collectionName);
-    const q = query(collRef, ...constraints);
+    // Simulate network delay
+    const timer = setTimeout(() => {
+      setItems(data);
+      setLoading(false);
+    }, 500); // 500ms delay
 
-    const unsubscribe = onSnapshot(
-      q,
-      (snapshot) => {
-        const result: T[] = snapshot.docs.map((doc) => {
-          const docData = doc.data();
-          const convertedData: { [key: string]: any } = {};
-          for (const key in docData) {
-            if (docData[key] && typeof docData[key].toDate === 'function') {
-              convertedData[key] = docData[key].toDate();
-            } else {
-              convertedData[key] = docData[key];
-            }
-          }
-          return { ...convertedData, id: doc.id } as T;
-        });
-        setData(result);
-        setLoading(false);
-      },
-      (error) => {
-        console.error(`Error fetching ${collectionName}: `, error);
-        setLoading(false);
-      }
-    );
+    return () => clearTimeout(timer);
+  }, [data]);
 
-    return () => unsubscribe();
-  // The stringified constraints are used to re-run the effect when the query changes.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [collectionName, JSON.stringify(constraints)]);
-
-  return [data, loading];
+  return [items, loading];
 }
 
 export function useVenues(type: VenueType): [Venue[], boolean] {
-  const constraints: QueryConstraint[] = [where('type', '==', type)];
-  return useCollection<Venue>('venues', constraints);
+  const [allVenues] = useStaticData<Venue>(venues);
+  const [filteredVenues, setFilteredVenues] = useState<Venue[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (allVenues.length > 0) {
+      setFilteredVenues(allVenues.filter((v) => v.type === type));
+      setLoading(false);
+    }
+  }, [allVenues, type]);
+
+  return [filteredVenues, loading];
 }
 
+
 export function useAllVenues(): [Venue[], boolean] {
-  return useCollection<Venue>('venues', [orderBy('dateAdded', 'desc')]);
+    const [allVenues, loading] = useStaticData<Venue>(venues);
+    const [sortedVenues, setSortedVenues] = useState<Venue[]>([]);
+
+    useEffect(() => {
+        if(!loading) {
+            const sorted = [...allVenues].sort((a,b) => b.dateAdded.getTime() - a.dateAdded.getTime());
+            setSortedVenues(sorted);
+        }
+    }, [allVenues, loading]);
+
+    return [sortedVenues, loading];
 }
 
 export function useServices(): [Service[], boolean] {
-  const [services, loading] = useCollection<Service>('services', []);
+  const [staticServices, loading] = useStaticData<Service>(services);
+  const [servicesWithIcons, setServicesWithIcons] = useState<Service[]>([]);
 
-  const servicesWithIcons = services.map((service) => {
-    const iconName = service.icon as string;
-    return {
-      ...service,
-      icon: iconMap[iconName] || Headset, // Default icon
-    };
-  });
+  useEffect(() => {
+    if (!loading) {
+      const updatedServices = staticServices.map((service) => {
+        const iconName = service.icon as string;
+        return {
+          ...service,
+          icon: iconMap[iconName] || Headset, // Default icon
+        };
+      });
+      setServicesWithIcons(updatedServices);
+    }
+  }, [staticServices, loading]);
 
   return [servicesWithIcons, loading];
 }
 
 export function useBookings(): [Booking[], boolean] {
-  const [bookings, loading] = useCollection<Booking>('bookings', [orderBy('bookingDate', 'desc')]);
-  return [bookings, loading];
+  const [allBookings, loading] = useStaticData<Booking>(bookings);
+  const [sortedBookings, setSortedBookings] = useState<Booking[]>([]);
+
+  useEffect(() => {
+    if(!loading){
+        const sorted = [...allBookings].sort((a,b) => b.bookingDate.getTime() - a.bookingDate.getTime());
+        setSortedBookings(sorted);
+    }
+  }, [allBookings, loading])
+
+  return [sortedBookings, loading];
 }

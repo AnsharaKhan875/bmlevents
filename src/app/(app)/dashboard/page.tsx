@@ -46,7 +46,7 @@ export default function DashboardPage() {
         break;
       case 'oldest':
         // Ensure dateAdded is a Date object for correct comparison
-        venues.sort((a, b) => new Date(a.dateAdded as any).getTime() - new Date(b.dateAdded as any).getTime());
+        venues.sort((a, b) => new Date(a.dateAdded).getTime() - new Date(b.dateAdded).getTime());
         break;
     }
 
