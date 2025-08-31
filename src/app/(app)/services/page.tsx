@@ -2,12 +2,58 @@
 
 import { useServices } from '@/lib/hooks';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ConciergeBell } from 'lucide-react';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { Button } from '@/components/ui/button';
+import { ConciergeBell, Sparkles, Wand2 } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
-import React from 'react';
+import React, { useState } from 'react';
+import type { Service } from '@/lib/types';
+import {
+  getDecorationIdeas,
+  DecorationIdeasOutput,
+} from '@/ai/flows/decoration-ideas-flow';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Terminal } from 'lucide-react';
+
+const eventTypes = [
+  'Mehndi',
+  'Mayon',
+  'Haldi',
+  'Shadi',
+  'Walima',
+  'Shalima',
+  'Engagement',
+  'Birthday Party',
+  'Corporate Gala',
+];
 
 export default function ServicesPage() {
   const [services, loading] = useServices();
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [selectedService, setSelectedService] = useState<Service | null>(null);
+
+  const handleCardClick = (service: Service) => {
+    if (service.id === '1') {
+      // Event Decoration
+      setSelectedService(service);
+      setIsDialogOpen(true);
+    }
+    // For other services, do nothing for now
+  };
 
   return (
     <div className="container mx-auto">
@@ -20,13 +66,19 @@ export default function ServicesPage() {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
         {loading
-          ? Array.from({ length: 5 }).map((_, i) => <ServiceCardSkeleton key={i} />)
+          ? Array.from({ length: 6 }).map((_, i) => <ServiceCardSkeleton key={i} />)
           : services.map((service) => {
               const IconComponent = service.icon as React.ElementType;
+              const isClickable = service.id === '1';
               return (
                 <Card
                   key={service.id}
-                  className="text-center shadow-lg transition-shadow duration-300 hover:shadow-2xl"
+                  onClick={() => isClickable && handleCardClick(service)}
+                  className={`text-center shadow-lg transition-shadow duration-300 ${
+                    isClickable
+                      ? 'hover:shadow-2xl hover:scale-105 cursor-pointer'
+                      : ''
+                  }`}
                 >
                   <CardHeader>
                     <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit">
@@ -40,11 +92,24 @@ export default function ServicesPage() {
                     <p className="text-muted-foreground">
                       {service.description}
                     </p>
+                    {isClickable && (
+                        <div className="flex items-center justify-center mt-4 text-sm font-medium text-accent">
+                            <Sparkles className="h-4 w-4 mr-2"/>
+                            Try AI Idea Generator
+                        </div>
+                    )}
                   </CardContent>
                 </Card>
               );
             })}
       </div>
+      {selectedService && (
+        <DecorationDialog
+          isOpen={isDialogOpen}
+          onOpenChange={setIsDialogOpen}
+          service={selectedService}
+        />
+      )}
     </div>
   );
 }
@@ -60,8 +125,128 @@ function ServiceCardSkeleton() {
       <CardContent>
         <Skeleton className="h-6 w-3/4 mx-auto mb-2" />
         <Skeleton className="h-4 w-full mx-auto" />
-         <Skeleton className="h-4 w-5/6 mx-auto mt-1" />
+        <Skeleton className="h-4 w-5/6 mx-auto mt-1" />
       </CardContent>
     </Card>
+  );
+}
+
+function DecorationDialog({
+  isOpen,
+  onOpenChange,
+  service,
+}: {
+  isOpen: boolean;
+  onOpenChange: (open: boolean) => void;
+  service: Service;
+}) {
+  const [eventType, setEventType] = useState('');
+  const [ideas, setIdeas] = useState<DecorationIdeasOutput | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleGenerate = async () => {
+    if (!eventType) {
+      setError('Please select an event type first.');
+      return;
+    }
+    setError(null);
+    setIsLoading(true);
+    setIdeas(null);
+    try {
+      const result = await getDecorationIdeas({ eventType });
+      setIdeas(result);
+    } catch (e) {
+      console.error(e);
+      setError('Sorry, we couldn\'t generate ideas at this moment. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleOpenChange = (open: boolean) => {
+    if (!open) {
+      // Reset state on close
+      setEventType('');
+      setIdeas(null);
+      setError(null);
+      setIsLoading(false);
+    }
+    onOpenChange(open);
+  }
+
+  return (
+    <Dialog open={isOpen} onOpenChange={handleOpenChange}>
+      <DialogContent className="sm:max-w-[625px]">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2 font-headline text-3xl text-primary">
+            <Sparkles />
+            {service.name} Idea Generator
+          </DialogTitle>
+          <DialogDescription>
+            Select an event type and let our AI generate some creative decoration ideas for you!
+          </DialogDescription>
+        </DialogHeader>
+        <div className="grid gap-4 py-4">
+          <div className="flex items-center gap-4">
+            <Select onValueChange={setEventType} value={eventType}>
+              <SelectTrigger>
+                <SelectValue placeholder="Select an event type" />
+              </SelectTrigger>
+              <SelectContent>
+                {eventTypes.map((type) => (
+                  <SelectItem key={type} value={type}>
+                    {type}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Button onClick={handleGenerate} disabled={isLoading || !eventType}>
+              {isLoading ? (
+                'Generating...'
+              ) : (
+                <>
+                  <Wand2 className="mr-2 h-4 w-4" /> Generate Ideas
+                </>
+              )}
+            </Button>
+          </div>
+          {error && (
+            <Alert variant="destructive">
+              <Terminal className="h-4 w-4" />
+              <AlertTitle>Error</AlertTitle>
+              <AlertDescription>{error}</AlertDescription>
+            </Alert>
+          )}
+        </div>
+
+        {isLoading && (
+            <div className="space-y-4">
+                <Skeleton className="h-8 w-1/3" />
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-5/6" />
+                <Skeleton className="h-8 w-1/2 mt-4" />
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-full" />
+            </div>
+        )}
+
+        {ideas && (
+          <div className="space-y-6 max-h-[50vh] overflow-y-auto pr-4">
+            {ideas.decorationIdeas.map((idea, index) => (
+              <div key={index} className="space-y-1">
+                <h3 className="font-semibold text-primary">{idea.title}</h3>
+                <p className="text-sm text-muted-foreground">{idea.description}</p>
+              </div>
+            ))}
+          </div>
+        )}
+        <DialogFooter>
+          <Button variant="outline" onClick={() => handleOpenChange(false)}>
+            Close
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }
