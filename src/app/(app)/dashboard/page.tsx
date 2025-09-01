@@ -13,10 +13,33 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Search } from 'lucide-react';
+import { Building2, Search, Tent, Wind } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import Link from 'next/link';
 
 type SortOption = 'featured' | 'high-to-low' | 'low-to-high' | 'oldest';
+
+const venueTypeCards = [
+    {
+        href: '/banquets',
+        label: 'Banquets',
+        description: 'Indoor elegance for grand events.',
+        icon: Building2,
+    },
+    {
+        href: '/marquees',
+        label: 'Marquees',
+        description: 'Luxury under a beautiful canopy.',
+        icon: Tent,
+    },
+    {
+        href: '/lawns',
+        label: 'Lawns',
+        description: 'Nature\'s beauty for open-air celebrations.',
+        icon: Wind,
+    }
+]
 
 export default function DashboardPage() {
   const [allVenues, loading] = useAllVenues();
@@ -57,18 +80,37 @@ export default function DashboardPage() {
   return (
     <div className="container mx-auto">
       <div className="mb-8 text-center">
-        <h1 className="text-5xl font-headline text-primary">Find Your Perfect Venue</h1>
+        <h1 className="text-5xl font-headline text-primary">Welcome to BML Events</h1>
         <p className="mt-2 text-lg text-muted-foreground">
-          Explore our collection of Banquets, Marquees, and Lawns for your special occasion.
+            Your premier destination for finding the perfect venue.
         </p>
       </div>
+      
+      <div className="mb-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+        {venueTypeCards.map((card) => (
+          <Link href={card.href} key={card.label}>
+            <Card className="hover:bg-primary/10 hover:border-primary transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+                <CardHeader className="flex flex-row items-center gap-4">
+                    <div className="bg-primary/10 p-3 rounded-md">
+                        <card.icon className="h-8 w-8 text-primary" />
+                    </div>
+                    <div>
+                        <CardTitle className="text-2xl font-headline text-primary">{card.label}</CardTitle>
+                        <CardDescription>{card.description}</CardDescription>
+                    </div>
+                </CardHeader>
+            </Card>
+          </Link>
+        ))}
+      </div>
+
 
       <div className="mb-8 flex flex-col md:flex-row gap-4 justify-between items-center p-4 rounded-lg shadow-md bg-card border">
         <div className="relative w-full md:w-1/2 lg:w-1/3">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <Input
             type="text"
-            placeholder="Search for a venue..."
+            placeholder="Or search all venues..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="pl-10"

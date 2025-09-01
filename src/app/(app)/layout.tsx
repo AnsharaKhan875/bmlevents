@@ -34,9 +34,6 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 const navItems = [
   { href: '/dashboard', label: 'Home', icon: Home },
-  { href: '/banquets', label: 'Banquets', icon: Building2 },
-  { href: '/marquees', label: 'Marquees', icon: Tent },
-  { href: '/lawns', label: 'Lawns', icon: Wind },
   { href: '/catering', label: 'Catering', icon: Utensils },
   { href: '/services', label: 'Our Services', icon: ConciergeBell },
   { href: '/about', label: 'About Us', icon: Info },
