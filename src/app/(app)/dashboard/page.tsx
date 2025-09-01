@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
@@ -53,30 +54,6 @@ export default function DashboardPage() {
     return venues;
   }, [allVenues, loading, searchTerm, sortOption]);
 
-  if (!isMounted || loading) {
-    return (
-      <div className="container mx-auto">
-         <div className="mb-8 text-center">
-            <Skeleton className="h-12 w-3/4 mx-auto mb-2" />
-            <Skeleton className="h-6 w-1/2 mx-auto" />
-        </div>
-        <div className="mb-8 flex flex-col md:flex-row gap-4 justify-between items-center p-4 rounded-lg shadow-md bg-card border">
-            <div className="relative w-full md:w-1/2 lg:w-1/3">
-                <Skeleton className="h-10 w-full" />
-            </div>
-            <div className="w-full md:w-auto">
-                <Skeleton className="h-10 w-full md:w-[200px]" />
-            </div>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {Array.from({ length: 6 }).map((_, i) => (
-                <CardSkeleton key={i} />
-            ))}
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="container mx-auto">
       <div className="mb-8 text-center">
@@ -111,12 +88,20 @@ export default function DashboardPage() {
           </Select>
         </div>
       </div>
-
+      
+      {!isMounted || loading ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {Array.from({ length: 6 }).map((_, i) => (
+                <CardSkeleton key={i} />
+            ))}
+        </div>
+      ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredAndSortedVenues.map((venue) => (
             <VenueCard key={venue.id} venue={venue} />
             ))}
         </div>
+      )}
     </div>
   );
 }
