@@ -11,56 +11,45 @@ export function Logo(props: React.SVGProps<SVGSVGElement>) {
     >
       <defs>
         <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" style={{ stopColor: '#FFD700', stopOpacity: 1 }} />
-          <stop offset="100%" style={{ stopColor: '#DAA520', stopOpacity: 1 }} />
+          <stop offset="0%" style={{ stopColor: '#E1C48F', stopOpacity: 1 }} />
+          <stop offset="100%" style={{ stopColor: '#B8860B', stopOpacity: 1 }} />
         </linearGradient>
       </defs>
       <g>
-        {/* Shield Background */}
-        <path 
-          d="M80 10 C 85 10, 110 15, 140 30 L 140 90 C 140 120, 110 145, 80 150 C 50 145, 20 120, 20 90 L 20 30 C 50 15, 75 10, 80 10 Z" 
-          fill="#1F1A17" 
-        />
-        <path 
-          d="M80 10 C 85 10, 110 15, 140 30 L 140 90 C 140 120, 110 145, 80 150 C 50 145, 20 120, 20 90 L 20 30 C 50 15, 75 10, 80 10 Z" 
-          stroke="url(#goldGradient)"
-          strokeWidth="3"
-          fill="none"
-        />
+        {/* Main circular background */}
+        <circle cx="80" cy="70" r="60" fill="#1A1A1A" />
+        
+        {/* Gold border */}
+        <circle cx="80" cy="70" r="60" fill="none" stroke="url(#goldGradient)" strokeWidth="2.5" />
 
-        {/* BML Text */}
+        {/* BML Monogram */}
         <text
           x="50%"
-          y="50%"
+          y="46%"
           dominantBaseline="central"
           textAnchor="middle"
           fontSize="48"
-          fontFamily="Georgia, serif"
+          fontFamily="Georgia, 'Times New Roman', serif"
           fontWeight="bold"
           fill="url(#goldGradient)"
-          letterSpacing="2"
+          letterSpacing="-2"
         >
           BML
         </text>
 
-        {/* Events Banner */}
-        <path 
-          d="M30 100 Q 80 115, 130 100 L 130 120 Q 80 135, 30 120 Z"
-          fill="#1F1A17"
-          stroke="url(#goldGradient)"
-          strokeWidth="1.5"
-        />
+        {/* Full Company Name */}
         <text
           x="50%"
-          y="110"
+          y="88%"
           dominantBaseline="central"
           textAnchor="middle"
-          fontSize="14"
-          fontFamily="Georgia, serif"
+          fontSize="16"
+          fontFamily="'PT Sans', sans-serif"
+          fontWeight="bold"
           fill="url(#goldGradient)"
-          letterSpacing="1"
+          letterSpacing="3"
         >
-          EVENTS
+          BML EVENTS
         </text>
       </g>
     </svg>
