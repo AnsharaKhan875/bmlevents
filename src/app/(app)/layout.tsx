@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -21,6 +22,7 @@ import {
   ConciergeBell,
   Home,
   Info,
+  LifeBuoy,
   LogIn,
   PanelLeft,
   Tent,
@@ -39,6 +41,7 @@ const navItems = [
   { href: '/services', label: 'Our Services', icon: ConciergeBell },
   { href: '/about', label: 'About Us', icon: Info },
   { href: '/booking', label: 'Book Now', icon: CalendarCheck },
+  { href: '/services', label: 'Contact Us', icon: LifeBuoy },
 ];
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
@@ -58,10 +61,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <SidebarContent>
           <SidebarMenu>
             {navItems.map((item) => (
-              <SidebarMenuItem key={item.href}>
+              <SidebarMenuItem key={item.label}>
                 <SidebarMenuButton
                   asChild
-                  isActive={pathname === item.href}
+                  isActive={pathname === item.href && item.label !== 'Contact Us' && item.label !== 'Our Services'}
                   className="w-full justify-start"
                 >
                   <Link href={item.href}>

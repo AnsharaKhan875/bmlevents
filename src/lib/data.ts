@@ -1,3 +1,4 @@
+
 import type { Venue, Service, Booking, VenueType } from './types';
 import { Paintbrush, Utensils, CalendarDays, Music, Headset, Building2, Tent, Wind, Camera, Car, Star } from 'lucide-react';
 
@@ -598,7 +599,7 @@ export const services: Omit<Service, 'icon'> & { icon: React.ElementType }[] = [
   {
     id: '5',
     name: '24/7 Support',
-    description: 'Our dedicated support team is available around the clock to assist you with any queries or needs.',
+    description: 'Our dedicated support team is available around the clock. Contact us via WhatsApp at +92 300 1234567 or email us at support@bmlevents.com.',
     icon: Headset,
   },
   {
