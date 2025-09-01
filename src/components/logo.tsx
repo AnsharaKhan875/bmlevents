@@ -9,6 +9,8 @@ export function Logo(props: Omit<ImageProps, 'src' | 'alt' | 'priority'>) {
     <Image
       src={logoImage}
       alt="BML Events Logo"
+      width={1000}
+      height={1000}
       priority
       className={cn(className)}
       {...rest}
