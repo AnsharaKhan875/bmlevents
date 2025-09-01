@@ -603,18 +603,6 @@ export const services: Omit<Service, 'icon'> & { icon: React.ElementType }[] = [
     icon: Headset,
   },
   {
-    id: '6',
-    name: 'Photography',
-    description: 'Capture every moment with our professional photography and videography services.',
-    icon: Camera,
-  },
-  {
-    id: '7',
-    name: 'Valet Parking',
-    description: 'Convenient and professional valet services to ensure a smooth arrival for your guests.',
-    icon: Car,
-  },
-  {
     id: '8',
     name: 'Live Entertainment',
     description: 'Enhance your celebration with live bands, DJs, and performers to entertain your guests.',

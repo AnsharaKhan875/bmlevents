@@ -22,8 +22,6 @@ const iconMap: { [key: string]: ElementType } = {
   CalendarDays,
   Music,
   Headset,
-  Camera,
-  Car,
   Star,
 };
 
