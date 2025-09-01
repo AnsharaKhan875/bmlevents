@@ -11,7 +11,7 @@ export default {
     extend: {
       fontFamily: {
         body: ['"PT Sans"', 'sans-serif'],
-        headline: ['"Great Vibes"', 'cursive'],
+        headline: ['"Dancing Script"', 'cursive'],
         code: ['monospace'],
       },
       colors: {
