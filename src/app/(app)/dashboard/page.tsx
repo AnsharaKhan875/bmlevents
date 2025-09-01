@@ -82,9 +82,9 @@ export default function DashboardPage() {
   return (
     <div className="container mx-auto">
       <div className="mb-8 text-center">
-        <h1 className="text-5xl font-headline text-primary">Welcome to BML Events</h1>
+        <h1 className="text-5xl font-headline text-primary">Find your perfect venue</h1>
         <p className="mt-2 text-lg text-muted-foreground">
-            Your premier destination for finding the perfect venue.
+            Browse our curated selection of exquisite venues.
         </p>
       </div>
 
