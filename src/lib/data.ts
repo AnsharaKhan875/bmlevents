@@ -8,7 +8,7 @@ export const venues: Venue[] = [
     id: '1',
     name: 'The Royal Palm',
     description: 'An exquisite ballroom with crystal chandeliers, perfect for grand weddings and corporate galas in Lahore.',
-    image: 'https://picsum.photos/seed/royalpalm/600/400',
+    image: 'https://images.unsplash.com/photo-1687151621867-b2e3974646dd?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     type: 'banquet',
     price: 850000,
     rating: 4.9,
