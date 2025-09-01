@@ -2,7 +2,7 @@
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
-import type { Venue } from '@/lib/types';
+import type { Venue, VenueType } from '@/lib/types';
 import { useAllVenues } from '@/lib/hooks';
 import { VenueCard } from '@/components/venue-card';
 import { Input } from '@/components/ui/input';
@@ -15,28 +15,24 @@ import {
 } from '@/components/ui/select';
 import { Building2, Search, Tent, Wind } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import Link from 'next/link';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 type SortOption = 'featured' | 'high-to-low' | 'low-to-high' | 'oldest';
 
-const venueTypeCards = [
+const venueTypes: { name: VenueType; label: string; icon: React.ElementType }[] = [
     {
-        href: '/banquets',
+        name: 'banquet',
         label: 'Banquets',
-        description: 'Indoor elegance for grand events.',
         icon: Building2,
     },
     {
-        href: '/marquees',
+        name: 'marquee',
         label: 'Marquees',
-        description: 'Luxury under a beautiful canopy.',
         icon: Tent,
     },
     {
-        href: '/lawns',
+        name: 'lawn',
         label: 'Lawns',
-        description: 'Nature\'s beauty for open-air celebrations.',
         icon: Wind,
     }
 ]
@@ -52,12 +48,14 @@ export default function DashboardPage() {
   }, []);
 
   const filteredAndSortedVenues = useMemo(() => {
-    if (loading || !allVenues) return [];
+    let venues: Venue[] = [...(allVenues || [])];
     
-    let venues: Venue[] = [...allVenues].filter((venue) =>
-      venue.name.toLowerCase().includes(searchTerm.toLowerCase())
-    );
-
+    if (searchTerm) {
+        venues = venues.filter((venue) =>
+            venue.name.toLowerCase().includes(searchTerm.toLowerCase())
+        );
+    }
+    
     switch (sortOption) {
       case 'featured':
         venues.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || b.rating - a.rating);
@@ -75,7 +73,11 @@ export default function DashboardPage() {
     }
 
     return venues;
-  }, [allVenues, loading, searchTerm, sortOption]);
+  }, [allVenues, searchTerm, sortOption]);
+
+  const venuesByType = (type: VenueType) => {
+    return filteredAndSortedVenues.filter(venue => venue.type === type);
+  }
 
   return (
     <div className="container mx-auto">
@@ -85,32 +87,41 @@ export default function DashboardPage() {
             Your premier destination for finding the perfect venue.
         </p>
       </div>
-      
-      <div className="mb-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-        {venueTypeCards.map((card) => (
-          <Link href={card.href} key={card.label}>
-            <Card className="hover:bg-primary/10 hover:border-primary transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
-                <CardHeader className="flex flex-row items-center gap-4">
-                    <div className="bg-primary/10 p-3 rounded-md">
-                        <card.icon className="h-8 w-8 text-primary" />
-                    </div>
-                    <div>
-                        <CardTitle className="text-2xl font-headline text-primary">{card.label}</CardTitle>
-                        <CardDescription>{card.description}</CardDescription>
-                    </div>
-                </CardHeader>
-            </Card>
-          </Link>
-        ))}
-      </div>
 
+      <Tabs defaultValue="banquet" className="w-full mb-12">
+        <TabsList className="grid w-full grid-cols-3 max-w-2xl mx-auto">
+            {venueTypes.map(vt => (
+                <TabsTrigger key={vt.name} value={vt.name}>
+                    <vt.icon className="mr-2 h-4 w-4"/>
+                    {vt.label}
+                </TabsTrigger>
+            ))}
+        </TabsList>
+        {venueTypes.map(vt => (
+            <TabsContent key={vt.name} value={vt.name}>
+                {!isMounted || loading ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
+                        {Array.from({ length: 3 }).map((_, i) => (
+                            <CardSkeleton key={i} />
+                        ))}
+                    </div>
+                ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
+                        {venuesByType(vt.name).map((venue) => (
+                            <VenueCard key={venue.id} venue={venue} />
+                        ))}
+                    </div>
+                )}
+            </TabsContent>
+        ))}
+      </Tabs>
 
       <div className="mb-8 flex flex-col md:flex-row gap-4 justify-between items-center p-4 rounded-lg shadow-md bg-card border">
         <div className="relative w-full md:w-1/2 lg:w-1/3">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <Input
             type="text"
-            placeholder="Or search all venues..."
+            placeholder="Search all venues by name..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="pl-10"
