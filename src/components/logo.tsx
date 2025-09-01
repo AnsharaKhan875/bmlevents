@@ -5,7 +5,7 @@ export function Logo(props: Omit<ImageProps, 'src' | 'alt' | 'priority'>) {
   const { className, ...rest } = props;
   return (
     <Image
-      src="/logo.png"
+      src="https://storage.googleapis.com/stedi-assets/bml-events/logo.png"
       alt="BML Events Logo"
       width={1000}
       height={1000}
