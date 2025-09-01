@@ -46,7 +46,9 @@ const signupConfirmationFlow = ai.defineFlow(
   },
   async (input) => {
     // 1. Generate the email content
-    const { output: emailContent } = await welcomePrompt(input);
+    const textOutput = await welcomePrompt(input);
+    const emailContent = textOutput.text;
+
     if (!emailContent) {
       throw new Error('Failed to generate welcome email content.');
     }
