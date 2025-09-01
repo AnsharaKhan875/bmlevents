@@ -25,7 +25,7 @@ export default function AboutPage() {
             </div>
             <div>
                 <Image 
-                    src="https://picsum.photos/800/600"
+                    src="/team-photo.jpg"
                     alt="Team Photo"
                     width={800}
                     height={600}
