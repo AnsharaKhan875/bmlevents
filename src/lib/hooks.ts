@@ -10,9 +10,6 @@ import {
   CalendarDays,
   Music,
   Headset,
-  Camera,
-  Car,
-  Star,
 } from 'lucide-react';
 import type { ElementType } from 'react';
 
@@ -22,7 +19,6 @@ const iconMap: { [key: string]: ElementType } = {
   CalendarDays,
   Music,
   Headset,
-  Star,
 };
 
 // Simulate async data fetching for hooks

@@ -565,7 +565,7 @@ export const venues: Venue[] = [
     price: 220000,
     rating: 4.2,
     featured: false,
-    dateAdded: new Date('2023-02-25'),
+    dateAdded: new Date('2_2-02-25'),
     capacity: 500,
     location: 'Karachi',
   },
@@ -601,12 +601,6 @@ export const services: Omit<Service, 'icon'> & { icon: React.ElementType }[] = [
     name: '24/7 Support',
     description: 'Our dedicated support team is available around the clock. Contact us via WhatsApp at +92 300 1234567 or email us at support@bmlevents.com.',
     icon: Headset,
-  },
-  {
-    id: '8',
-    name: 'Live Entertainment',
-    description: 'Enhance your celebration with live bands, DJs, and performers to entertain your guests.',
-    icon: Star,
   },
 ];
 
