@@ -11,32 +11,23 @@ export function Logo(props: React.SVGProps<SVGSVGElement>) {
     >
       <defs>
         <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" style={{ stopColor: '#E1C48F', stopOpacity: 1 }} />
-          <stop offset="100%" style={{ stopColor: '#B8860B', stopOpacity: 1 }} />
+          <stop offset="0%" stopColor="#E1C48F" />
+          <stop offset="100%" stopColor="#B8860B" />
         </linearGradient>
       </defs>
       <g>
-        {/* Main circular background */}
-        <circle cx="80" cy="70" r="60" fill="#1A1A1A" />
-        
-        {/* Gold border */}
-        <circle cx="80" cy="70" r="60" fill="none" stroke="url(#goldGradient)" strokeWidth="2.5" />
-
-        {/* BML Monogram */}
-        <text
-          x="50%"
-          y="46%"
-          dominantBaseline="central"
-          textAnchor="middle"
-          fontSize="48"
-          fontFamily="Georgia, 'Times New Roman', serif"
-          fontWeight="bold"
+        {/* Abstract Mark */}
+        <path 
+          fillRule="evenodd" 
+          clipRule="evenodd" 
+          d="M45,30 Q50,20 80,25 C110,30 115,40 115,60 S110,90 80,95 Q50,100 45,90 V30 Z M55,40 V80 Q58,85 80,85 C95,85 105,80 105,60 S95,35 80,35 Q58,35 55,40 Z" 
           fill="url(#goldGradient)"
-          letterSpacing="-2"
-        >
-          BML
-        </text>
-
+        />
+        <path 
+          d="M80,58 L115,95 L115,25 L80,58 Z" 
+          fill="url(#goldGradient)"
+        />
+        
         {/* Full Company Name */}
         <text
           x="50%"
