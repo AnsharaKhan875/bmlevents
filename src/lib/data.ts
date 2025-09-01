@@ -47,7 +47,7 @@ export const venues: Venue[] = [
     id: '9',
     name: 'Serena Hotel Ballroom',
     description: 'A grand and opulent ballroom in Islamabad, known for its impeccable service and luxurious ambiance.',
-    image: 'https://images.unsplash.com/photo-1551538822-2b8733d05299?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    image: 'https://images.unsplash.com/photo-1590073242678-70ee3fc2f8ba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1887&q=80',
     type: 'banquet',
     price: 1500000,
     rating: 4.9,
