@@ -88,40 +88,12 @@ export default function DashboardPage() {
         </p>
       </div>
 
-      <Tabs defaultValue="banquet" className="w-full mb-12">
-        <TabsList className="grid w-full grid-cols-3 max-w-2xl mx-auto">
-            {venueTypes.map(vt => (
-                <TabsTrigger key={vt.name} value={vt.name}>
-                    <vt.icon className="mr-2 h-4 w-4"/>
-                    {vt.label}
-                </TabsTrigger>
-            ))}
-        </TabsList>
-        {venueTypes.map(vt => (
-            <TabsContent key={vt.name} value={vt.name}>
-                {!isMounted || loading ? (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
-                        {Array.from({ length: 3 }).map((_, i) => (
-                            <CardSkeleton key={i} />
-                        ))}
-                    </div>
-                ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
-                        {venuesByType(vt.name).map((venue) => (
-                            <VenueCard key={venue.id} venue={venue} />
-                        ))}
-                    </div>
-                )}
-            </TabsContent>
-        ))}
-      </Tabs>
-
-      <div className="mb-8 flex flex-col md:flex-row gap-4 justify-between items-center p-4 rounded-lg shadow-md bg-card border">
+      <div className="mb-8 flex flex-col md:flex-row gap-4 justify-center items-center p-4 rounded-lg shadow-md bg-card border">
         <div className="relative w-full md:w-1/2 lg:w-1/3">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <Input
             type="text"
-            placeholder="Search all venues by name..."
+            placeholder="Search venues by name..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="pl-10"
@@ -141,20 +113,40 @@ export default function DashboardPage() {
           </Select>
         </div>
       </div>
-      
-      {!isMounted || loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {Array.from({ length: 6 }).map((_, i) => (
-                <CardSkeleton key={i} />
+
+      <Tabs defaultValue="banquet" className="w-full">
+        <TabsList className="grid w-full grid-cols-3 max-w-2xl mx-auto">
+            {venueTypes.map(vt => (
+                <TabsTrigger key={vt.name} value={vt.name}>
+                    <vt.icon className="mr-2 h-4 w-4"/>
+                    {vt.label}
+                </TabsTrigger>
             ))}
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredAndSortedVenues.map((venue) => (
-            <VenueCard key={venue.id} venue={venue} />
-            ))}
-        </div>
-      )}
+        </TabsList>
+        {venueTypes.map(vt => (
+            <TabsContent key={vt.name} value={vt.name}>
+                {!isMounted || loading ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
+                        {Array.from({ length: 3 }).map((_, i) => (
+                            <CardSkeleton key={i} />
+                        ))}
+                    </div>
+                ) : (
+                    venuesByType(vt.name).length > 0 ? (
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
+                            {venuesByType(vt.name).map((venue) => (
+                                <VenueCard key={venue.id} venue={venue} />
+                            ))}
+                        </div>
+                    ) : (
+                        <div className="text-center py-16 text-muted-foreground">
+                            <p>No venues match your current filters.</p>
+                        </div>
+                    )
+                )}
+            </TabsContent>
+        ))}
+      </Tabs>
     </div>
   );
 }
