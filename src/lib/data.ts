@@ -469,7 +469,7 @@ export const venues: Venue[] = [
     id: '36',
     name: 'Four Seasons Banquet',
     description: 'Features three halls of varying sizes, ample parking, a dance floor, and complimentary drinks for guests.',
-    image: 'https://picsum.photos/seed/fourseasons/600/400',
+    image: 'https://images.unsplash.com/photo-1592233261689-4e5a9ade3448?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     type: 'banquet',
     price: 950000,
     rating: 4.8,
