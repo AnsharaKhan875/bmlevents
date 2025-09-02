@@ -220,7 +220,7 @@ export const venues: Venue[] = [
     id: '11',
     name: 'Creek Club Lawn',
     description: 'An expansive and elegant lawn in Karachi, perfect for large weddings and corporate events by the creek.',
-    image: 'https://picsum.photos/seed/creek/600/400',
+    image: 'https://images.unsplash.com/photo-1607861884586-c7cfaed16290?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NjZ8fHdlZGRpbmclMjBiYWNrZ3JvdW5kfGVufDB8fDB8fHww',
     type: 'lawn',
     price: 1100000,
     rating: 4.7,
