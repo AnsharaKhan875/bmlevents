@@ -37,14 +37,14 @@ export const cateringItems: CateringItem[] = [
     id: 'l1',
     name: 'Chicken Biryani',
     description: 'Aromatic basmati rice cooked with chicken and a blend of exotic spices, creating a layered and flavorful masterpiece.',
-    image: 'https://picsum.photos/seed/biryani/400/300',
+    image: 'https://images.unsplash.com/photo-1701579231305-d84d8af9a3fd?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YmlyeWFuaXxlbnwwfHwwfHx8MA%3D%3D',
     category: 'Lunch',
   },
   {
     id: 'l2',
     name: 'Mutton Karahi',
     description: 'Tender mutton pieces cooked in a traditional wok (karahi) with tomatoes, green chilies, and ginger.',
-    image: 'https://picsum.photos/seed/karahi/400/300',
+    image: 'https://media.istockphoto.com/id/1410335829/photo/mutton-sukka-karahi-served-in-a-dish-isolated-on-dark-background-top-view.webp?a=1&b=1&s=612x612&w=0&k=20&c=2pET8CzKH7dDhy0spneHqiBr-dyoZKcbv2SPUhAE020=',
     category: 'Lunch',
   },
   {
