@@ -67,7 +67,7 @@ export default function ServicesPage() {
         className={`relative text-center shadow-lg transition-shadow duration-300 h-full flex flex-col overflow-hidden ${
           isDecorationService || isCateringService
             ? 'hover:shadow-2xl hover:scale-105 cursor-pointer'
-            : ''
+            : 'cursor-default'
         }`}
       >
         {service.image && (
@@ -122,9 +122,9 @@ export default function ServicesPage() {
           Everything you need to make your event unforgettable.
         </p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
         {loading
-          ? Array.from({ length: 8 }).map((_, i) => <ServiceCardSkeleton key={i} />)
+          ? Array.from({ length: 5 }).map((_, i) => <ServiceCardSkeleton key={i} />)
           : services.map((service) => (
               <div key={service.id}>
                 {renderCardContent(service)}

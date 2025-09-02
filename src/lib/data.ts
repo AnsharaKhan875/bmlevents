@@ -572,12 +572,13 @@ export const venues: Venue[] = [
   },
 ];
 
-export const services: Omit<Service, 'icon' | 'image'> & { icon: React.ElementType, image?: string }[] = [
+export const services: Omit<Service, 'icon'> & { icon: React.ElementType, image?: string }[] = [
   {
     id: '1',
     name: 'Event Decoration',
     description: 'From classic to contemporary, our team of expert designers will transform your venue into a breathtaking masterpiece.',
     icon: Paintbrush,
+    image: 'https://media.istockphoto.com/id/479977238/photo/table-setting-for-an-event-party-or-wedding-reception.webp?a=1&b=1&s=612x612&w=0&k=20&c=lD47--Ufel2c0H5h2s_Gw2Qe5I1PYyJVsFVC0RAhaR0=',
   },
   {
     id: '2',
@@ -591,18 +592,21 @@ export const services: Omit<Service, 'icon' | 'image'> & { icon: React.ElementTy
     name: 'Online Booking',
     description: 'A seamless and user-friendly online booking system to reserve your venue and services hassle-free.',
     icon: CalendarDays,
+    image: 'https://media.istockphoto.com/id/2161350938/photo/man-typing-hands-and-phone-internet-for-social-media-email-notification-and-connection-for.webp?a=1&b=1&s=612x612&w=0&k=20&c=qm5xUbPfeti_KgANiFJPTHwmJ-8LeF3aq9omgt7IrvQ=',
   },
   {
     id: '4',
     name: 'Sound and Lighting',
     description: 'State-of-the-art sound systems and creative lighting to set the perfect mood for your event.',
     icon: Music,
+    image: 'https://media.istockphoto.com/id/173639561/photo/concert-lights.webp?a=1&b=1&s=612x612&w=0&k=20&c=ZOVw7AUb2mKnhzEhGQRlulFhsnG5nBMOo4U8rDloECY=',
   },
   {
     id: '5',
     name: '24/7 Support',
     description: 'Our dedicated support team is available around the clock. Contact us via WhatsApp at +92 300 1234567 or email us at support@bmlevents.com.',
     icon: Headset,
+    image: 'https://media.istockphoto.com/id/1589093340/photo/businesswoman-holding-smartphone-showing-virtual-24-7-with-clock-worldwide-nonstop-and-full.webp?a=1&b=1&s=612x612&w=0&k=20&c=7PBsPxTP0uM9Qyb6pJTcoqnJrraILyel6wtdORgK6T0=',
   },
 ];
 
