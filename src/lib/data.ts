@@ -313,7 +313,7 @@ export const venues: Venue[] = [
     id: '24',
     name: 'Courtyard Venues Marquee',
     description: 'A beautiful marquee with a romantic, nature-themed setting, perfect for creating unforgettable memories.',
-    image: 'https://picsum.photos/seed/courtyardvenues/600/400',
+    image: 'https://images.unsplash.com/photo-1736155983520-a0f7d5949d39?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDg2fHx8ZW58MHx8fHx8',
     type: 'marquee',
     price: 720000,
     rating: 4.7,
