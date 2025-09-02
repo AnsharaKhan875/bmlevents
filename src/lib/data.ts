@@ -101,7 +101,7 @@ export const venues: Venue[] = [
     id: '2',
     name: 'The Courtyard Marquee',
     description: 'A luxurious marquee set in a serene landscape in Karachi, blending indoor comfort with outdoor beauty.',
-    image: 'https://picsum.photos/seed/courtyard/600/400',
+    image: 'https://picsum.photos/seed/newmarquee/600/400',
     type: 'marquee',
     price: 650000,
     rating: 4.8,
