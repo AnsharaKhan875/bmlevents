@@ -430,7 +430,7 @@ export const venues: Venue[] = [
     id: '33',
     name: 'Virsa Banquet',
     description: 'A grand and accessible banquet hall for large gatherings, complete with decor and valet services.',
-    image: 'https://picsum.photos/seed/virsa/600/400',
+    image: 'https://images.unsplash.com/photo-1714004941173-0054629146c2?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjZ8fHdlZGRpbmclMjBiYW5xdWV0aGFsbHxlbnwwfHwwfHx8MA%3D%3D',
     type: 'banquet',
     price: 1000000,
     rating: 4.7,
