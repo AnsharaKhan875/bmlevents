@@ -154,7 +154,7 @@ export const venues: Venue[] = [
     id: '16',
     name: 'The Glass House Marquee',
     description: 'A stunning all-glass marquee in Lahore, offering a magical experience under the stars.',
-    image: 'https://picsum.photos/seed/glasshouse/600/400',
+    image: 'https://images.unsplash.com/photo-1578298880489-ff269cea9894?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDczfHx8ZW58MHx8fHx8',
     type: 'marquee',
     price: 920000,
     rating: 4.9,
