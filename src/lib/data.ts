@@ -483,7 +483,7 @@ export const venues: Venue[] = [
     id: '37',
     name: 'Grand Convention Marquee',
     description: 'A premium marquee focused on fine dining and hygiene, with extensive parking for guests.',
-    image: 'https://picsum.photos/seed/grandconvention/600/400',
+    image: 'https://images.unsplash.com/photo-1736751402467-3cbcda1c6517?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDExMHx8fGVufDB8fHx8fA%3D%3D',
     type: 'marquee',
     price: 1150000,
     rating: 4.9,
