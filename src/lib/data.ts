@@ -495,7 +495,7 @@ export const venues: Venue[] = [
     id: '38',
     name: 'Beach Luxury Lawn',
     description: 'Enjoy all-inclusive packages at this scenic lawn venue with beautiful decor and ample parking.',
-    image: 'https://picsum.photos/seed/beachluxury/600/400',
+    image: 'https://images.unsplash.com/photo-1680079033123-e5b22be5c523?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NjJ8fHdlZGRpbmclMjBiYWNrZ3JvdW5kfGVufDB8fDB8fHww',
     type: 'lawn',
     price: 750000,
     rating: 4.7,
