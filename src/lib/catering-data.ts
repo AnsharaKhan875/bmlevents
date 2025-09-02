@@ -88,7 +88,7 @@ export const cateringItems: CateringItem[] = [
     id: 'd1',
     name: 'Mutton Qorma',
     description: 'A rich and aromatic curry made with mutton, yogurt, fried onions, and a blend of traditional spices.',
-    image: 'https://picsum.photos/seed/qorma/400/300',
+    image: 'https://media.istockphoto.com/id/608005280/photo/mutton-rogan-josh-mutton-curry-indian-cuisine.webp?a=1&b=1&s=612x612&w=0&k=20&c=uFGmI-oKVz90g80NRI833FMyl7CKmy7ToBNYAvuACNo=',
     category: 'Dinner',
   },
   {
