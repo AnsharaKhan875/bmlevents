@@ -286,7 +286,7 @@ export const venues: Venue[] = [
     id: '22',
     name: 'Civil Aviation Club',
     description: 'Expansive lawn near the airport, featuring live cooking stations and private suites for a premium experience.',
-    image: 'https://picsum.photos/seed/civilaviation/600/400',
+    image: 'https://plus.unsplash.com/premium_photo-1673569490592-fdbffc9b8f67?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fHdlZGRpbmclMjBiYWNrZ3JvdW5kfGVufDB8fDB8fHww',
     type: 'lawn',
     price: 1600000,
     rating: 4.9,
