@@ -95,14 +95,14 @@ export const cateringItems: CateringItem[] = [
     id: 'd2',
     name: 'White Chicken Karahi',
     description: 'A creamy and savory chicken karahi made with yogurt, cream, and white pepper, offering a milder flavor profile.',
-    image: 'https://picsum.photos/seed/whitekarahi/400/300',
+    image: 'https://media.istockphoto.com/id/2208932274/photo/paneer-capsicum.webp?a=1&b=1&s=612x612&w=0&k=20&c=x2ZFI-s30GWxcwzNuzcBalRTA8u3D4BQvHCB2dZ-rVY=',
     category: 'Dinner',
   },
   {
     id: 'd3',
     name: 'Chicken Handi',
     description: 'A delicious, creamy chicken curry cooked in a traditional clay pot (handi), which imparts a unique flavor.',
-    image: 'https://picsum.photos/seed/chickenhandi/400/300',
+    image: 'https://media.istockphoto.com/id/2208913695/vector/chicken-tikka-masala-or-indian-butter-chicken-with-rice-and-naan-bread.webp?a=1&b=1&s=612x612&w=0&k=20&c=xwYbUyuqcAs9IkDRq1eSNkLksv2wz3oEDmKenx7AGRU=',
     category: 'Dinner',
   },
   {
@@ -116,14 +116,14 @@ export const cateringItems: CateringItem[] = [
     id: 'd5',
     name: 'Roghni Naan',
     description: 'A soft, enriched flatbread brushed with milk and butter, often topped with sesame seeds, perfect for dipping in curries.',
-    image: 'https://picsum.photos/seed/roghninaan/400/300',
+    image: 'https://media.istockphoto.com/id/2184999295/photo/tandoori-garlic-nun-or-nan-with-salad-served-in-tray-isolated-on-grey-background-top-view-of.webp?a=1&b=1&s=612x612&w=0&k=20&c=-Ee0Qyp7JIfbpA_qOgFNkLlDJh3EKsYNMfedi-o_sDM=',
     category: 'Dinner',
   },
   {
     id: 'd6',
     name: 'Reshmi Kebab',
     description: 'Succulent minced chicken kebabs, so soft they melt in your mouth, delicately flavored with spices and cream.',
-    image: 'https://picsum.photos/seed/reshmikebab/400/300',
+    image: 'https://media.istockphoto.com/id/1208784934/photo/chicken-malai-kabab-or-reshmi-kebabs-these-kebabs-are-made-with-cheese-cream-thick-yogurt-and.webp?a=1&b=1&s=612x612&w=0&k=20&c=Gj7RAl1I-dCj7GoB7zvxLslurWNw2gUiMiz2r5Gexr4=',
     category: 'Dinner',
   },
   {
