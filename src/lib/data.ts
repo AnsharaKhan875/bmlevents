@@ -418,7 +418,7 @@ export const venues: Venue[] = [
     id: '32',
     name: 'The Palms Banquet',
     description: 'A well-equipped venue featuring a dedicated stage, valet services, and an in-house bridal room.',
-    image: 'https://picsum.photos/seed/thepalms/600/400',
+    image: 'https://images.unsplash.com/photo-1605553426886-c0a99033fda0?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE0fHx8ZW58MHx8fHx8',
     type: 'banquet',
     price: 600000,
     rating: 4.6,
