@@ -61,7 +61,7 @@ export const venues: Venue[] = [
     id: '13',
     name: 'Garrison Banquet Hall',
     description: 'A prestigious and spacious hall in Lahore, perfect for military and civilian formal events.',
-    image: 'https://picsum.photos/seed/garrison/600/400',
+    image: 'https://images.unsplash.com/photo-1591203281954-23fa2ff8ef18?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDExfHx8ZW58MHx8fHx8',
     type: 'banquet',
     price: 780000,
     rating: 4.6,
