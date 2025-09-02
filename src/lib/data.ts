@@ -34,7 +34,7 @@ export const venues: Venue[] = [
     id: '7',
     name: 'Avari Towers Ballroom',
     description: 'A contemporary hall with panoramic views of Karachi, offering an elegant setting for any occasion.',
-    image: 'https://picsum.photos/seed/avari/600/400',
+    image: 'https://media.istockphoto.com/id/1144984626/photo/wedding-reception-chairs-for-wedding-couple-with-bride-and-groom-wording.webp?a=1&b=1&s=612x612&w=0&k=20&c=5JKWlFOvD-f_nk_E5sU6awGgYFFTsS1xYHdUjMQ3woU=',
     type: 'banquet',
     price: 1200000,
     rating: 4.9,
