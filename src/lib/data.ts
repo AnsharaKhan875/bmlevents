@@ -457,7 +457,7 @@ export const venues: Venue[] = [
     id: '35',
     name: 'Faysal Marquee',
     description: 'A fully air-conditioned marquee with a beautiful stage, decor, and a private bridal room.',
-    image: 'https://picsum.photos/seed/faysal/600/400',
+    image: 'https://images.unsplash.com/photo-1756383537862-fb709221c504?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDk0fHx8ZW58MHx8fHx8',
     type: 'marquee',
     price: 500000,
     rating: 4.4,
