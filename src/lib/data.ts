@@ -115,7 +115,7 @@ export const venues: Venue[] = [
     id: '5',
     name: 'Blue Sapphire Marquee',
     description: 'A modern marquee with stunning themed decor and lighting options in Lahore. Fully customizable for your dream event.',
-    image: 'https://picsum.photos/seed/bluesapphire/600/400',
+    image: 'https://images.unsplash.com/photo-1724855946379-451f59d45df6?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDg5fHx8ZW58MHx8fHx8',
     type: 'marquee',
     price: 750000,
     rating: 4.7,
