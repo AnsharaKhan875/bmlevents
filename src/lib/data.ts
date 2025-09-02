@@ -21,7 +21,7 @@ export const venues: Venue[] = [
     id: '4',
     name: 'Pearl Continental Hall',
     description: 'A classic banquet hall with regal interiors and state-of-the-art facilities, located in the heart of Karachi.',
-    image: 'https://picsum.photos/seed/pearl/600/400',
+    image: 'https://images.unsplash.com/photo-1696271026800-0959e9cbf38c?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8ODR8fHdlZGRpbmclMjBiYW5xdWV0aGFsbHxlbnwwfHwwfHx8MA%3D%3D',
     type: 'banquet',
     price: 950000,
     rating: 4.7,
