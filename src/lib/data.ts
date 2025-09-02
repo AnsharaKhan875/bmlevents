@@ -86,7 +86,7 @@ export const venues: Venue[] = [
     id: '15',
     name: 'The Majestic Ballroom',
     description: 'Located in Islamabad, The Majestic offers a blend of modern design and classic elegance for unforgettable events.',
-    image: 'https://picsum.photos/seed/majestic/600/400',
+    image: 'https://images.unsplash.com/photo-1745573674360-644c2edec427?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjA0fHx3ZWRkaW5nJTIwYmFucXVldGhhbGx8ZW58MHx8MHx8fDA%3D',
     type: 'banquet',
     price: 1100000,
     rating: 4.7,
