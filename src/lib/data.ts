@@ -128,7 +128,7 @@ export const venues: Venue[] = [
     id: '8',
     name: 'The Orchard Marquee',
     description: 'A bespoke marquee experience set within a lush green orchard in Lahore, offering a unique and luxurious setting.',
-    image: 'https://picsum.photos/seed/orchard/600/400',
+    image: 'https://images.unsplash.com/photo-1579254216547-a90bea451479?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDEyOHx8fGVufDB8fHx8fA%3D%3D',
     type: 'marquee',
     price: 800000,
     rating: 4.8,
