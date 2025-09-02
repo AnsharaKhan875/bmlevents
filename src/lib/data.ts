@@ -572,7 +572,7 @@ export const venues: Venue[] = [
   },
 ];
 
-export const services: Omit<Service, 'icon'> & { icon: React.ElementType }[] = [
+export const services: Omit<Service, 'icon' | 'image'> & { icon: React.ElementType, image?: string }[] = [
   {
     id: '1',
     name: 'Event Decoration',
@@ -584,6 +584,7 @@ export const services: Omit<Service, 'icon'> & { icon: React.ElementType }[] = [
     name: 'In-house Catering',
     description: 'Indulge your guests with our exquisite culinary creations, offering a diverse menu to suit every palate.',
     icon: Utensils,
+    image: 'https://media.istockphoto.com/id/520831770/photo/interior-of-modern-dining-room.webp?a=1&b=1&s=612x612&w=0&k=20&c=cpTcJksAp3_yh-h5Ya5cgB7mNB5qHn1_BsgiQRuLTr0=',
   },
   {
     id: '3',

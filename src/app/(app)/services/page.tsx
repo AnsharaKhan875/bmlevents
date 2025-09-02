@@ -64,23 +64,35 @@ export default function ServicesPage() {
     const card = (
       <Card
         onClick={() => isDecorationService && handleCardClick(service)}
-        className={`text-center shadow-lg transition-shadow duration-300 h-full flex flex-col ${
+        className={`relative text-center shadow-lg transition-shadow duration-300 h-full flex flex-col overflow-hidden ${
           isDecorationService || isCateringService
             ? 'hover:shadow-2xl hover:scale-105 cursor-pointer'
             : ''
         }`}
       >
-        <CardHeader>
-          <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit">
+        {service.image && (
+          <div className="absolute inset-0">
+             <Image 
+                src={service.image} 
+                alt={service.name} 
+                fill 
+                className="object-cover" 
+                data-ai-hint="dining hall"
+             />
+             <div className="absolute inset-0 bg-black/50" />
+          </div>
+        )}
+        <CardHeader className="relative z-10">
+          <div className="mx-auto bg-primary/20 p-4 rounded-full w-fit backdrop-blur-sm">
             <IconComponent className="h-10 w-10 text-primary" />
           </div>
         </CardHeader>
-        <CardContent className="flex-grow flex flex-col justify-between">
+        <CardContent className="relative z-10 flex-grow flex flex-col justify-between p-4">
           <div>
-            <CardTitle className="font-headline text-2xl mb-2 text-primary">
+            <CardTitle className={`font-headline text-2xl mb-2 ${service.image ? 'text-white' : 'text-primary'}`}>
               {service.name}
             </CardTitle>
-            <p className="text-muted-foreground">
+            <p className={`${service.image ? 'text-gray-200' : 'text-muted-foreground'}`}>
               {service.description}
             </p>
           </div>
@@ -95,7 +107,7 @@ export default function ServicesPage() {
     );
 
     if (isCateringService) {
-        return <Link href="/catering" className="h-full">{card}</Link>;
+        return <Link href="/catering" className="h-full block">{card}</Link>;
     }
 
     return card;
@@ -132,13 +144,13 @@ export default function ServicesPage() {
 
 function ServiceCardSkeleton() {
   return (
-    <Card className="text-center shadow-lg">
+    <Card className="text-center shadow-lg h-[260px]">
       <CardHeader>
         <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit">
           <Skeleton className="h-10 w-10 rounded-full" />
         </div>
       </CardHeader>
-      <CardContent>
+      <CardContent className="p-4">
         <Skeleton className="h-6 w-3/4 mx-auto mb-2" />
         <Skeleton className="h-4 w-full mx-auto" />
         <Skeleton className="h-4 w-5/6 mx-auto mt-1" />

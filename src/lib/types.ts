@@ -21,6 +21,7 @@ export type Service = {
   name: string;
   description: string;
   icon: React.ElementType | string;
+  image?: string;
 };
 
 export type Booking = {
