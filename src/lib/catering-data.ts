@@ -51,7 +51,7 @@ export const cateringItems: CateringItem[] = [
     id: 'l3',
     name: 'Daal Chawal',
     description: 'A simple yet beloved comfort food, consisting of lentil soup (daal) served with steamed rice.',
-    image: 'https://picsum.photos/seed/daalchawal/400/300',
+    image: 'https://media.istockphoto.com/id/2153771594/photo/top-view-of-dal-chawal-plate.webp?a=1&b=1&s=612x612&w=0&k=20&c=J5FVAeL2lDyuCKFJi12vU2XASsnHHZmze5mwtAH6698=',
     category: 'Lunch',
   },
    {
@@ -79,7 +79,7 @@ export const cateringItems: CateringItem[] = [
     id: 'l7',
     name: 'Samosa & Spring Rolls',
     description: 'Classic crispy appetizers; triangular pastries filled with spiced potatoes/meat and cylindrical rolls with vegetables.',
-    image: 'https://picsum.photos/seed/samosaroll/400/300',
+    image: 'https://media.istockphoto.com/id/1198327662/photo/assorted-of-asian-food-spring-roll-samossa-dim-sum-fried-noodles.webp?a=1&b=1&s=612x612&w=0&k=20&c=vj2kHLC9gZuDkec6OBUq1es-raH8YJXMTqdrnw1JR7g=',
     category: 'Lunch',
   },
 
