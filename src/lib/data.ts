@@ -339,7 +339,7 @@ export const venues: Venue[] = [
     id: '26',
     name: 'Area 51 Marquee (DHA)',
     description: 'A premium marquee in DHA offering highly customizable and luxurious event experiences.',
-    image: 'https://picsum.photos/seed/area51/600/400',
+    image: 'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDY5fHx8ZW58MHx8fHx8',
     type: 'marquee',
     price: 1250000,
     rating: 4.9,
