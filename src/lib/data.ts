@@ -1,4 +1,5 @@
 
+
 import type { Venue, Service, Booking, VenueType } from './types';
 import { Paintbrush, Utensils, CalendarDays, Music, Headset, Building2, Tent, Wind, Camera, Car, Star } from 'lucide-react';
 
@@ -325,7 +326,7 @@ export const venues: Venue[] = [
     id: '25',
     name: 'Sadabahar Banquet',
     description: 'With multiple locations, Sadabahar offers comprehensive event management services for large-scale events.',
-    image: 'https://picsum.photos/seed/sadabahar/600/400',
+    image: 'https://images.unsplash.com/photo-1745573673235-5f2cee3ff9a8?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDl8fHxlbnwwfHx8fHw%3D',
     type: 'banquet',
     price: 900000,
     rating: 4.6,
