@@ -444,7 +444,7 @@ export const venues: Venue[] = [
     id: '34',
     name: 'North Vista Banquet',
     description: 'Offering custom stages and internal catering, North Vista is perfect for a personalized event experience.',
-    image: 'https://picsum.photos/seed/northvista/600/400',
+    image: 'https://images.unsplash.com/photo-1635349134493-492ca24f2f03?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDMwfHx8ZW58MHx8fHx8',
     type: 'banquet',
     price: 650000,
     rating: 4.5,
